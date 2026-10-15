@@ -11,7 +11,6 @@ import { SpecialtyBadges } from "@/components/trainers/SpecialtyBadges";
 import { trainers, getTrainerBySlug } from "@/lib/data/trainers";
 import { getClassesByCoach } from "@/lib/data/classes";
 import { pageMetadata } from "@/lib/site";
-import { serializeJsonLd, trainerPersonSchema } from "@/lib/structuredData";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -39,12 +38,6 @@ export default async function TrainerProfilePage({ params }: Params) {
 
   return (
     <div className="shell py-10 sm:py-14">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(trainerPersonSchema(trainer)),
-        }}
-      />
       <Breadcrumbs
         items={[
           { name: "Coaches", path: "/trainers" },
