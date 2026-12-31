@@ -406,8 +406,8 @@ export function ScheduleCalendar() {
                 <Check className="mt-0.5 h-5 w-5 shrink-0" />
                 <span>
                   {activeWasFull
-                    ? "You're on the waitlist. We'll text you if a spot opens up."
-                    : "You're booked in. A confirmation is on its way. See you on the floor!"}
+                    ? "You're on the waitlist. A real one would text you when a spot opens."
+                    : "That spot is yours. A real booking would text you a confirmation now."}
                 </span>
               </div>
             ) : (

@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
-  CalendarCheck,
   Check,
 } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/Button";
@@ -15,7 +14,7 @@ import { getClass } from "@/lib/data/classes";
 import { getSlotsByDay, spotsLeft } from "@/lib/data/schedule";
 import { formatTime12, STUDIO_ADDRESS } from "@/lib/site";
 import { useSearchParam } from "@/lib/useSearchParam";
-import { cn, EMAIL_RE, WEEKDAY_LABELS, WEEKDAYS } from "@/lib/utils";
+import { cn, EMAIL_RE, WEEKDAY_LABELS, WEEKDAYS, focusOnMount } from "@/lib/utils";
 import type { ClassCategory, ScheduleSlot } from "@/types";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -94,17 +93,10 @@ export function TrialFlow() {
   if (done) {
     return (
       <Card className="p-6 text-center sm:p-10">
-        <motion.div
-          initial={{ scale: 0.6, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.4, ease: EASE }}
-          className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-500/15 text-emerald-300"
-        >
-          <CalendarCheck className="h-8 w-8" />
-        </motion.div>
-        <h2 className="mt-5 text-3xl uppercase text-bone sm:text-4xl">
+        <h2 ref={focusOnMount} tabIndex={-1} className="scroll-mt-28 outline-none mt-5 text-3xl uppercase text-bone sm:text-4xl">
           You&apos;re in, {name}.
         </h2>
+        <p className="mt-3 text-bone">This is a demo, so no booking was made.</p>
         <p className="mx-auto mt-3 max-w-md text-bone-muted">
           {isConsult
             ? "A coach will call you within one business day to set up your free consult."
@@ -128,7 +120,6 @@ export function TrialFlow() {
           </ButtonLink>
           <ButtonLink href="/membership">See membership</ButtonLink>
         </div>
-        <p className="mt-4 text-sm text-bone-faint">Demo only: no booking was made.</p>
       </Card>
     );
   }

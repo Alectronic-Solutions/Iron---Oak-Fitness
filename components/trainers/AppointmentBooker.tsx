@@ -99,7 +99,7 @@ export function AppointmentBooker({ trainer }: { trainer: Trainer }) {
                   <span>
                     Your 1-on-1 with {trainer.name} on{" "}
                     {WEEKDAY_LABELS[selected.day]} at {formatTime12(selected.time)} is requested.
-                    They&apos;ll confirm shortly.
+                    This is a demo, so no coach was told.
                   </span>
                 </div>
                 <Button

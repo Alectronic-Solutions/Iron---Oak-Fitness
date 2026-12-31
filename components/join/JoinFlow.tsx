@@ -3,13 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, CreditCard, Lock, PartyPopper } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CreditCard, Lock } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { classPacks, perClass, plans } from "@/lib/data/plans";
 import { useSearchParam } from "@/lib/useSearchParam";
-import { ANNUAL_DISCOUNT, cn, displayPrice, EMAIL_RE, formatPrice } from "@/lib/utils";
+import { ANNUAL_DISCOUNT, cn, displayPrice, EMAIL_RE, formatPrice, focusOnMount } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const STEPS = ["Choose", "Details", "Payment"];
@@ -91,20 +91,12 @@ export function JoinFlow() {
   if (done) {
     return (
       <Card className="mx-auto max-w-xl p-6 text-center sm:p-10">
-        <motion.div
-          initial={{ scale: 0.6, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.4, ease: EASE }}
-          className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-bronze/15 text-bronze"
-        >
-          <PartyPopper className="h-8 w-8" />
-        </motion.div>
-        <h2 className="mt-5 text-3xl uppercase text-bone sm:text-4xl">
-          Welcome to the family, {firstName}.
+        <h2 ref={focusOnMount} tabIndex={-1} className="scroll-mt-28 outline-none mt-5 text-3xl uppercase text-bone sm:text-4xl">
+          You&apos;re in, {firstName}.
         </h2>
         <p className="mx-auto mt-3 max-w-md text-bone-muted">
-          Your {itemName.toLowerCase()} is active. Book your first session from the
-          member portal.
+          This is a demo, so no payment was taken. On a working site your{" "}
+          {itemName.toLowerCase()} would be active now, and you could book your first class.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <ButtonLink href="/account">Go to member portal</ButtonLink>
@@ -112,7 +104,6 @@ export function JoinFlow() {
             Book a class
           </ButtonLink>
         </div>
-        <p className="mt-4 text-sm text-bone-faint">Demo only: no payment was taken.</p>
       </Card>
     );
   }

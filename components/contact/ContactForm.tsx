@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Check } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { cn, EMAIL_RE } from "@/lib/utils";
+import { cn, EMAIL_RE, focusOnMount } from "@/lib/utils";
 
 // text-base on mobile: iOS Safari zooms the page when focusing inputs < 16px.
 const fieldClass =
@@ -71,15 +70,12 @@ export function ContactForm() {
             transition={{ duration: 0.4, ease: EASE }}
             className="text-center"
           >
-            <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-500/15 text-emerald-300">
-              <Check className="h-7 w-7" />
-            </div>
-            <h2 className="mt-4 font-display text-2xl text-bone">
-              Message sent
+            <h2 ref={focusOnMount} tabIndex={-1} className="scroll-mt-28 outline-none mt-4 font-display text-2xl text-bone">
+              Nothing was sent, this is a demo
             </h2>
             <p className="mt-2 text-sm text-bone-muted">
-              Thanks for reaching out. We&apos;ll be in touch within one business
-              day.
+              On a working site your message would be at the front desk now,
+              with a reply inside one business day.
             </p>
             <Button
               variant="secondary"
@@ -89,11 +85,8 @@ export function ContactForm() {
                 setErrors({});
               }}
             >
-              Send another
+              Back to the form
             </Button>
-            <p className="mt-3 text-sm text-bone-faint">
-              Demo only: nothing was actually sent.
-            </p>
           </motion.div>
         ) : (
           <motion.form
