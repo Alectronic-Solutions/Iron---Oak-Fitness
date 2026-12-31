@@ -66,8 +66,7 @@ function ClassRow({
     >
       <div
         className={cn(
-          "relative flex items-stretch overflow-hidden rounded-md border border-l-2 border-line bg-charcoal transition-colors duration-150",
-          style?.border,
+          "relative flex items-stretch overflow-hidden rounded-md border border-line bg-charcoal transition-colors duration-150",
           !isPast && "group-hover:border-oak/40 group-hover:bg-charcoal-2",
           isPast && "opacity-45",
         )}

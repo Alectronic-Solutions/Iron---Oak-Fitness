@@ -99,7 +99,7 @@ export default async function ClassDetailPage({ params }: Params) {
             </div>
           </div>
 
-          <div className="mt-10 border-l-4 border-oak pl-5">
+          <div className="mt-10 border-t-2 border-oak pt-5">
             <h2 className="text-2xl text-bone">First time at Iron &amp; Oak?</h2>
             <p className="mt-2 text-lg text-bone-muted">Your first class is free. Come 10 minutes early and we&apos;ll show you around.</p>
             <Link href="/free-trial" className="mt-2 inline-flex min-h-11 items-center text-lg text-oak-soft underline underline-offset-4 hover:text-bone">
