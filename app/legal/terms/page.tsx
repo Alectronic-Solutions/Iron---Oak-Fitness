@@ -82,7 +82,7 @@ const sections = [
   {
     title: "11. Contact",
     body: [
-      "Questions about these Terms? Reach us at hello@ironandoak.fit or (555) 010-2284.",
+      "Questions about these Terms? Reach us at hello@ironandoak.fit or (718) 555-0128.",
     ],
   },
 ];

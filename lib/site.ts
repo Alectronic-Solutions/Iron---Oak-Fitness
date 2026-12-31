@@ -22,8 +22,8 @@ export const STUDIO = {
   region: "NY",
   postalCode: "11201",
   country: "US",
-  phone: "(555) 010-2284",
-  phoneHref: "tel:+15550102284",
+  phone: "(718) 555-0128",
+  phoneHref: "tel:+17185550128",
   email: "hello@ironandoak.fit",
   /** Placeholder coordinates for the map embed. */
   geo: { lat: 40.71, lng: -74.0 },

@@ -76,7 +76,7 @@ const sections = [
     body: [
       "Iron & Oak Fitness, 142 Kiln Street, Eastside",
       "Email: hello@ironandoak.fit",
-      "Phone: (555) 010-2284",
+      "Phone: (718) 555-0128",
     ],
   },
 ];

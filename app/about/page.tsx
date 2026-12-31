@@ -27,7 +27,6 @@ export const metadata = pageMetadata({
 
 const stats = [
   { value: "2019", label: "Founded" },
-  { value: "1,200+", label: "Members" },
   { value: String(trainers.length), label: "Specialist coaches" },
   { value: String(schedule.length), label: "Classes / week" },
 ];

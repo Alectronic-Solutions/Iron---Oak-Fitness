@@ -23,14 +23,12 @@ import { cn, formatPrice } from "@/lib/utils";
 export const metadata = {
   ...pageMetadata({ title: SITE_NAME, description: SITE_DESCRIPTION, path: "/" }),
   // The root title template would otherwise append the site name twice.
-  title: { absolute: `${SITE_NAME} — ${SITE_TAGLINE}` },
+  title: { absolute: `${SITE_NAME}: ${SITE_TAGLINE}` },
 };
 
 const stats = [
-  { value: "1,200+", label: "Members" },
   { value: String(schedule.length), label: "Classes / week" },
   { value: String(Math.max(...schedule.map((s) => s.capacity))), label: "Max class size" },
-  { value: "4.9", label: "Member rating" },
 ];
 
 const cheapestPlan = plans.reduce((a, b) => (a.priceMonthly <= b.priceMonthly ? a : b));
@@ -89,19 +87,19 @@ const testimonials = [
     quote:
       "I've trained at big-box gyms for years. Six months at Iron & Oak and I'm stronger than I've ever been. I actually look forward to it.",
     name: "Priya N.",
-    role: "Member since 2025",
+    role: "Sample quote",
   },
   {
     quote:
       "The coaching is the difference. Marcus rebuilt my deadlift from scratch and my back pain is gone.",
     name: "James O.",
-    role: "Forge member",
+    role: "Sample quote",
   },
   {
     quote:
       "Booking a class takes ten seconds on my phone. The schedule actually fits around my shifts.",
     name: "Mara T.",
-    role: "Unlimited member",
+    role: "Sample quote",
   },
 ];
 
