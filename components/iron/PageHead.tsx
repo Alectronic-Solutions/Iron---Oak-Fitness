@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useScrollVar } from "@/lib/useScrollVar";
 import { cn } from "@/lib/utils";
+import { plateFace } from "./Barbell";
 import css from "./iron.module.css";
 
 /** Page title with an iron plate that rolls along the floor as you scroll. `stamp` is a short real number for this page. */
@@ -34,7 +35,7 @@ export function PageHead({
         <div ref={lane} className={css.lane} aria-hidden="true">
           <div className={css.roll}>
             {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-              <i key={i} className={i === 0 || i === 7 ? css.face : css.rim} style={{ width: 236, height: 236, margin: -118, transform: `translateZ(${i * 4.4 - 15}px)` }} />
+              <i key={i} className={i === 0 || i === 7 ? css.face : css.rim} style={{ width: 236, height: 236, margin: -118, transform: `translateZ(${i * 4.4 - 15}px)`, ...(i === 7 ? plateFace("blank") : null) }} />
             ))}
             <span className={css.stamp}>{stamp}</span>
           </div>

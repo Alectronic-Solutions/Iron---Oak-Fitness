@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { useScrollVar } from "@/lib/useScrollVar";
-import Barbell, { type LoadedPlate } from "./Barbell";
 import css from "./iron.module.css";
+import { SceneFrames, type SceneHandle } from "./SceneFrames";
 
-const SIDE: LoadedPlate[] = [{ w: 45, at: 0.14 }, { w: 45, at: 0.36 }, { w: 25, at: 0.56 }, { w: 10, at: 0.74 }];
+const SHOTS = 36;
 const STAGES = [
   { from: 0, lb: 45, note: "The empty bar. Everybody’s first day starts here." },
   { from: 0.2, lb: 135, note: "One big plate a side. A coach watches every rep on the way up to it." },
@@ -20,12 +20,21 @@ export default function BarLoad() {
   const track = useRef<HTMLDivElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState(0);
-  const onProgress = useCallback((p: number) => setStage(STAGES.findLastIndex((s) => p >= s.from)), []);
+  const frames = useRef<SceneHandle>(null);
+  const onProgress = useCallback((p: number) => {
+    setStage(STAGES.findLastIndex((s) => p >= s.from));
+    frames.current?.to(p * (SHOTS - 1));
+  }, []);
   useScrollVar(track, scene, "pinned", onProgress);
+  // Standing still, show the loaded bar.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) frames.current?.to(SHOTS - 1, true);
+  }, []);
   const s = STAGES[Math.max(0, stage)];
   return (
     <div ref={track} className={css.track}>
       <div ref={scene} className={css.scene}>
+        <SceneFrames handle={frames} dir="bar" count={SHOTS} width={1440} height={900} phone="(max-aspect-ratio: 4/5)" className={css.gym} />
         <div className="shell relative z-10 grid gap-6 pt-8 sm:pt-12 lg:grid-cols-[1.25fr_1fr] lg:items-end">
           <h1 className="text-[3.4rem] uppercase text-bone min-[400px]:text-6xl sm:text-7xl lg:text-8xl">Strength, grounded.</h1>
           <div>
@@ -36,12 +45,6 @@ export default function BarLoad() {
               <ButtonLink href="/free-trial" size="lg">Book a free class</ButtonLink>
               <ButtonLink href="/schedule" variant="secondary" size="lg" className="hidden sm:inline-flex">See the schedule</ButtonLink>
             </div>
-          </div>
-        </div>
-        <div className={css.view}>
-          <div className={css.world}>
-            <div className={css.floor} />
-            <Barbell side={SIDE} />
           </div>
         </div>
         <div className={css.count}>

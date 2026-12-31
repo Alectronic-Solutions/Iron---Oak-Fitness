@@ -1,3 +1,4 @@
+import { BASE_PATH } from "@/lib/site";
 import css from "./iron.module.css";
 
 export type PlateWeight = 45 | 25 | 10 | 5 | 2.5;
@@ -12,9 +13,11 @@ const SIZE: Record<PlateWeight, { d: number; t: number }> = {
 
 export interface LoadedPlate {
   w: PlateWeight;
-  /** Scroll progress at which this plate slides on. Leave out for a plate that is simply there. */
-  at?: number;
 }
+
+/** Rendered plate faces in public/scenes/plates, heaviest first, then one without a number. */
+const FACES = ["45", "25", "10", "5", "2.5", "blank"];
+export const plateFace = (face: string) => ({ backgroundImage: `url(${BASE_PATH}/scenes/plates/0${FACES.indexOf(face)}.avif)` });
 
 /** A flat disc stacked a few times along its own axis, so it has real thickness from any angle. */
 function Disc({ d, t, face }: { d: number; t: number; face?: string }) {
@@ -25,8 +28,7 @@ function Disc({ d, t, face }: { d: number; t: number; face?: string }) {
         <i
           key={i}
           className={i === 0 || i === n - 1 ? css.face : css.rim}
-          style={{ width: d, height: d, margin: -d / 2, transform: `translateZ(${(i / (n - 1) - 0.5) * t}px)` }}
-          data-w={i === n - 1 ? face : undefined}
+          style={{ width: d, height: d, margin: -d / 2, transform: `translateZ(${(i / (n - 1) - 0.5) * t}px)${i === 0 ? " rotateY(180deg)" : ""}`, ...(face && (i === 0 || i === n - 1) ? plateFace(face) : null) }}
         />
       ))}
     </>
@@ -57,10 +59,8 @@ export default function Barbell({ side }: { side: LoadedPlate[] }) {
               className={css.part}
               style={
                 {
-                  "--in": p.at === undefined ? 1 : `clamp(0, (var(--p) - ${p.at}) * 7, 1)`,
-                  opacity: "clamp(0, var(--in) * 4, 1)",
-                  transform: `translateX(calc(${s} * (${p.x}px + (1 - var(--in)) * 190px))) rotateY(${s * 90}deg)`,
-                } as React.CSSProperties
+                  transform: `translateX(${s * p.x}px) rotateY(${s * 90}deg)`,
+                }
               }
             >
               <Disc d={p.d} t={p.t} face={String(p.w)} />
