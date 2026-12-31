@@ -68,7 +68,7 @@ export default function RootLayout({
             greeting="Hey! Looking for a class, a price, or a first step? Ask me."
             starters={["I've never touched a barbell", "What's on tonight?", "Which membership fits 2 classes a week?"]}
             base={BASE_PATH}
-            pages={{ "/schedule": "the schedule", "/membership": "membership prices", "/free-trial": "the free class form", "/trainers": "the coaches", "/contact": "address and hours" }}
+            pages={{ "/schedule": "the schedule", "/membership": "the membership prices", "/free-trial": "the free class form", "/trainers": "the coaches", "/classes": "the class list", "/training": "the personal training page", "/faq": "the FAQ", "/contact": "the address and hours" }}
             theme={{
               "--chat-main": "#C9A227",
               "--chat-on-main": "#0E0F11",
