@@ -18,10 +18,9 @@ export const plans: MembershipPlan[] = [
     id: "unlimited",
     name: "Unlimited",
     priceMonthly: 129,
-    blurb: "Our most popular membership.",
+    blurb: "Every class, and a coach once a month.",
     ctaText: "Join Unlimited",
     highlighted: true,
-    badge: "Most popular",
     perks: [
       "Unlimited group classes",
       "Full gym floor access",

@@ -1,13 +1,14 @@
 import { PageHead } from "@/components/iron/PageHead";
-import { ArrowRight, Check, Minus } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { FaqList } from "@/components/ui/FaqList";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { PricingGrid } from "@/components/membership/PricingGrid";
-import { ClassPackCard } from "@/components/membership/ClassPackCard";
-import { plans, classPacks } from "@/lib/data/plans";
+import { PricingGrid, type ComparisonRow } from "@/components/membership/PricingGrid";
+import { PriceRows } from "@/components/iron/PriceRows";
+import { plans, classPacks, perClass } from "@/lib/data/plans";
 import { getFaqGroup } from "@/lib/data/faqs";
 import { pageMetadata } from "@/lib/site";
+import { formatPrice } from "@/lib/utils";
 import { membershipOffersSchema, serializeJsonLd } from "@/lib/structuredData";
 
 export const metadata = pageMetadata({
@@ -17,29 +18,17 @@ export const metadata = pageMetadata({
   path: "/membership",
 });
 
-type Cell = string | boolean;
-
-const comparison: { feature: string; values: [Cell, Cell, Cell] }[] = [
-  { feature: "Group classes", values: ["8 / month", "Unlimited", "Unlimited"] },
+const comparison: ComparisonRow[] = [
+  { feature: "Group classes", values: ["8 a month", "Unlimited", "Unlimited"] },
   { feature: "Gym floor access", values: [true, true, true] },
   { feature: "Member app", values: [true, true, true] },
-  { feature: "PT sessions / month", values: ["-", "1", "4"] },
+  { feature: "1-on-1 sessions a month", values: [false, "1", "4"] },
   { feature: "Priority booking", values: [false, true, true] },
-  { feature: "Guest passes", values: ["-", "2 / month", "Unlimited"] },
+  { feature: "Guest passes", values: [false, "2 a month", "Unlimited"] },
   { feature: "Recovery programming", values: [false, false, true] },
   { feature: "Body-composition assessments", values: [false, false, true] },
 ];
 
-
-function Cell({ value }: { value: Cell }) {
-  if (value === true)
-    return <Check className="mx-auto h-5 w-5 text-oak" aria-label="Included" />;
-  if (value === false)
-    return (
-      <Minus className="mx-auto h-5 w-5 text-bone-faint" aria-label="Not included" />
-    );
-  return <span className="text-sm text-bone">{value}</span>;
-}
 
 export default function MembershipPage() {
   const faqs = getFaqGroup("membership")?.faqs ?? [];
@@ -59,88 +48,22 @@ export default function MembershipPage() {
       />
 
       {/* Plans */}
-      <section className="shell py-16 sm:py-24">
-        <PricingGrid plans={plans} />
+      <section id="compare" className="shell py-12 sm:py-16">
+        <PricingGrid plans={plans} comparison={comparison} />
       </section>
 
-      {/* Comparison */}
-      <section id="compare" className="border-y border-line bg-charcoal py-16 sm:py-24">
-        <div className="shell">
-          <SectionHeading
-            title="Every plan, side by side"
-            align="center"
-            className="mb-10"
-          />
-          {/* Mobile stacked layout */}
-          <div className="sm:hidden">
-            <div className="sticky top-16 z-10 grid grid-cols-[1.3fr_1fr_1fr_1fr] gap-2 border-b border-line bg-charcoal py-3">
-              <div />
-              {plans.map((p) => (
-                <p key={p.id} className="text-center font-display text-sm text-bone leading-tight">
-                  {p.name}
-                </p>
-              ))}
-            </div>
-            {comparison.map((row) => (
-              <div key={row.feature} className="grid grid-cols-[1.3fr_1fr_1fr_1fr] items-center gap-2 border-b border-line py-3 last:border-0">
-                <p className="text-sm leading-snug text-bone-muted">{row.feature}</p>
-                {row.values.map((v, i) => (
-                  <div key={i} className="flex justify-center">
-                    <Cell value={v} />
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-          {/* Desktop table */}
-          <div className="hidden sm:block">
-            <table className="w-full border-collapse">
-              <thead>
-                <tr className="border-b border-line">
-                  <th className="py-4 text-left text-sm font-normal text-bone-faint">
-                    Feature
-                  </th>
-                  {plans.map((p) => (
-                    <th
-                      key={p.id}
-                      className="px-3 py-4 text-center font-display text-base text-bone"
-                    >
-                      {p.name}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {comparison.map((row) => (
-                  <tr key={row.feature} className="border-b border-line">
-                    <td className="py-3.5 pr-3 text-sm text-bone-muted">
-                      {row.feature}
-                    </td>
-                    {row.values.map((v, i) => (
-                      <td key={i} className="px-3 py-3.5 text-center">
-                        <Cell value={v} />
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* Class packs */}
-      <section id="packs" className="shell py-16 sm:py-24">
-        <SectionHeading
-          title="Class packs & drop-ins"
-          description="Prefer to pay as you go? Buy a pack and use it whenever. The more you buy, the less you pay per class."
-        />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 md:grid-cols-4">
-          {classPacks.map((pack) => (
-            <ClassPackCard key={pack.id} pack={pack} />
-          ))}
-        </div>
-      </section>
+      <PriceRows
+        id="packs"
+        title="Or pay as you go"
+        intro="Buy a pack and use it whenever you like. The bigger the pack, the less each class costs."
+        rows={classPacks.map((pack) => ({
+          name: pack.name,
+          detail: pack.classes === 1 ? `One class, good for ${pack.validityDays} days` : `${formatPrice(perClass(pack))} a class, good for ${pack.validityDays} days`,
+          price: pack.price,
+          href: `/join?pack=${pack.id}`,
+          action: "Buy",
+        }))}
+      />
 
       {/* FAQ */}
       <section className="border-t border-line bg-charcoal py-16 sm:py-24">

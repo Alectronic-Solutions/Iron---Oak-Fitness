@@ -1,14 +1,13 @@
 import { PageHead } from "@/components/iron/PageHead";
+import { PriceRows } from "@/components/iron/PriceRows";
 import PlateMath from "@/components/iron/PlateMath";
-import { Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { FaqList } from "@/components/ui/FaqList";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TrainingBooker } from "@/components/trainers/TrainingBooker";
 import { getFaqGroup } from "@/lib/data/faqs";
 import { pageMetadata } from "@/lib/site";
-import { cn, formatPrice } from "@/lib/utils";
+import { formatPrice } from "@/lib/utils";
 
 export const metadata = pageMetadata({
   title: "Personal Training",
@@ -19,7 +18,7 @@ export const metadata = pageMetadata({
 
 const ptPricing = [
   { name: "Single session", sessions: 1, price: 95 },
-  { name: "5 sessions", sessions: 5, price: 425, highlighted: true },
+  { name: "5 sessions", sessions: 5, price: 425 },
   { name: "10 sessions", sessions: 10, price: 760 },
 ];
 
@@ -41,44 +40,19 @@ export default function TrainingPage() {
 
       <PlateMath />
 
-      {/* Pricing */}
-      <section id="pricing" className="shell py-16 sm:py-24">
-        <SectionHeading
-          title="What it costs"
-          description="Unlimited members get one session a month included, Performance members get four. Anyone can add more."
-        />
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {ptPricing.map((p) => (
-            <Card
-              key={p.name}
-              className={cn("flex flex-col p-6", p.highlighted && "border-oak/60 bg-charcoal-2")}
-            >
-              <h3 className="mt-2 text-2xl text-bone">{p.name}</h3>
-              <p className="mt-4 font-display text-5xl text-bone">{formatPrice(p.price)}</p>
-              <p className="mt-1 text-sm text-bone-muted">
-                {p.sessions > 1
-                  ? `${formatPrice(p.price / p.sessions)} per session, good for 90 days`
-                  : "60 minutes, any coach"}
-              </p>
-              <ButtonLink
-                href="#book"
-                variant={p.highlighted ? "primary" : "secondary"}
-                className="mt-6 w-full"
-              >
-                Book now
-              </ButtonLink>
-            </Card>
-          ))}
-        </div>
-        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-bone-muted">
-          {["Written program included", "Progress check-ins every 4 weeks", "Reschedule free up to 24h before"].map((t) => (
-            <li key={t} className="inline-flex items-center gap-2">
-              <Check className="h-4 w-4 text-oak" />
-              {t}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <PriceRows
+        id="pricing"
+        title="What it costs"
+        intro="Unlimited members get one session a month included, Performance members get four. Anyone can add more."
+        rows={ptPricing.map((p) => ({
+          name: p.name,
+          detail: p.sessions > 1 ? `${formatPrice(p.price / p.sessions)} a session, good for 90 days` : "60 minutes with any coach",
+          price: p.price,
+          href: "#book",
+          action: "Book",
+        }))}
+        notes="Your written program is included. Progress check every four weeks. Move a session free up to 24 hours before."
+      />
 
       {/* Booker */}
       <section id="book" className="border-t border-line bg-charcoal py-16 sm:py-24">
@@ -94,7 +68,7 @@ export default function TrainingPage() {
 
       {/* FAQ */}
       <section className="shell max-w-3xl py-16 sm:py-24">
-        <SectionHeading title="PT questions" className="mb-8" />
+        <SectionHeading title="Before you book" className="mb-8" />
         <FaqList faqs={faqs} />
       </section>
     </div>

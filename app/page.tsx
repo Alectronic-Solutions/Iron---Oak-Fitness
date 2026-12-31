@@ -114,7 +114,7 @@ export default function Home() {
           </div>
           <ol className="space-y-7">
             {firstVisit.map((s) => (
-              <li key={s.title} className="border-l-4 border-oak pl-5">
+              <li key={s.title} className="border-t-2 border-oak pt-4">
                 <h3 className="text-2xl text-bone">{s.title}</h3>
                 <p className="mt-2 text-lg leading-relaxed text-bone-muted">{s.body}</p>
               </li>

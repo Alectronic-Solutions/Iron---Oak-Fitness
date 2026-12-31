@@ -11,13 +11,13 @@ export function BillingToggle({
   onChange: (v: boolean) => void;
 }) {
   return (
-    <div className="flex items-center gap-3 text-sm">
+    <div className="flex items-center gap-4 text-xl">
       <button
         type="button"
         onClick={() => onChange(false)}
         className={cn(
           "min-h-11 cursor-pointer font-display transition-colors",
-          !annual ? "text-bone" : "text-bone-faint hover:text-bone-muted",
+          !annual ? "text-bone" : "text-bone-muted hover:text-bone",
         )}
       >
         Monthly
@@ -29,14 +29,14 @@ export function BillingToggle({
         aria-checked={annual}
         aria-label="Bill annually"
         onClick={() => onChange(!annual)}
-        className="relative h-6 w-11 cursor-pointer rounded-md border border-line bg-charcoal-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+        className="relative h-9 w-16 cursor-pointer rounded-md border border-line bg-charcoal-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
       >
         <motion.span
           layout
           transition={{ type: "spring", stiffness: 700, damping: 36 }}
           className={cn(
-            "absolute top-0.5 h-5 w-5 rounded-full",
-            annual ? "right-0.5 bg-bronze" : "left-0.5 bg-bone-faint",
+            "absolute top-1 h-[1.625rem] w-[1.625rem] rounded",
+            annual ? "right-1 bg-bronze" : "left-1 bg-bone-faint",
           )}
         />
       </button>
@@ -46,13 +46,11 @@ export function BillingToggle({
         onClick={() => onChange(true)}
         className={cn(
           "min-h-11 cursor-pointer font-display transition-colors",
-          annual ? "text-bone" : "text-bone-faint hover:text-bone-muted",
+          annual ? "text-bone" : "text-bone-muted hover:text-bone",
         )}
       >
         Annual
-        <span className="ml-1.5 rounded-full bg-moss px-2 py-0.5 text-[0.6rem] text-oak-soft">
-          Save 15%
-        </span>
+        <span className="text-oak-soft">, save 15%</span>
       </button>
     </div>
   );

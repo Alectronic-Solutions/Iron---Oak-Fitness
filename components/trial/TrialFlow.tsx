@@ -8,11 +8,6 @@ import {
   ArrowRight,
   CalendarCheck,
   Check,
-  Dumbbell,
-  Flame,
-  Leaf,
-  MessageCircle,
-  Timer,
 } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -29,14 +24,13 @@ const GOALS: {
   id: string;
   label: string;
   body: string;
-  icon: typeof Dumbbell;
   categories: ClassCategory[] | null;
 }[] = [
-  { id: "strength", label: "Get stronger", body: "Barbells, technique, progress.", icon: Dumbbell, categories: ["Strength"] },
-  { id: "fitness", label: "Get fitter", body: "Intervals and conditioning.", icon: Flame, categories: ["Conditioning"] },
-  { id: "endurance", label: "Build endurance", body: "Engine work for runners and riders.", icon: Timer, categories: ["Endurance"] },
-  { id: "mobility", label: "Move better", body: "Mobility, flow and recovery.", icon: Leaf, categories: ["Mobility"] },
-  { id: "pt", label: "Talk to a coach", body: "Free 20-min personal-training consult.", icon: MessageCircle, categories: null },
+  { id: "strength", label: "Get stronger", body: "Barbells, technique, progress.", categories: ["Strength"] },
+  { id: "fitness", label: "Get fitter", body: "Intervals and conditioning.", categories: ["Conditioning"] },
+  { id: "endurance", label: "Build endurance", body: "Engine work for runners and riders.", categories: ["Endurance"] },
+  { id: "mobility", label: "Move better", body: "Mobility, flow and recovery.", categories: ["Mobility"] },
+  { id: "pt", label: "Talk to a coach", body: "Free 20-min personal-training consult.", categories: null },
 ];
 
 const STEPS = ["Goal", "Class", "Details"];
@@ -184,9 +178,8 @@ export function TrialFlow() {
                 <p className="mt-1 text-sm text-bone-muted">
                   We&apos;ll recommend the right first session.
                 </p>
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <div className="mt-5 grid gap-2">
                   {GOALS.map((g) => {
-                    const Icon = g.icon;
                     const active = g.id === goalId;
                     return (
                       <label
@@ -209,17 +202,10 @@ export function TrialFlow() {
                           }}
                           className="sr-only"
                         />
-                        <span
-                          className={cn(
-                            "grid h-10 w-10 shrink-0 place-items-center rounded-full",
-                            active ? "bg-bronze text-ink" : "bg-oak/15 text-oak-soft",
-                          )}
-                        >
-                          <Icon className="h-5 w-5" />
-                        </span>
+                        <span aria-hidden="true" className={cn("h-6 w-6 shrink-0 rounded-full border-2", active ? "border-[7px] border-bronze" : "border-bone-faint")} />
                         <span>
-                          <span className="block font-display text-bone">{g.label}</span>
-                          <span className="block text-sm text-bone-faint">{g.body}</span>
+                          <span className="block font-display text-2xl leading-tight text-bone">{g.label}</span>
+                          <span className="block text-base text-bone-muted">{g.body}</span>
                         </span>
                       </label>
                     );
