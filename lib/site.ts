@@ -17,7 +17,6 @@ export const SITE_URL = `https://alectronic-solutions.github.io${BASE_PATH}`;
 /* ------------------------------------------------------------------ */
 export const STUDIO = {
   street: "142 Kiln Street",
-  district: "Eastside",
   city: "Brooklyn",
   region: "NY",
   postalCode: "11201",
@@ -27,7 +26,7 @@ export const STUDIO = {
   email: "hello@ironandoak.example",
 } as const;
 
-export const STUDIO_ADDRESS = `${STUDIO.street}, ${STUDIO.district}`;
+export const STUDIO_ADDRESS = `${STUDIO.street}, ${STUDIO.city}`;
 
 export interface HoursRow {
   label: string;

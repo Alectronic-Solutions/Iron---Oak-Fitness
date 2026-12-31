@@ -15,12 +15,15 @@ function subscribe(callback: () => void) {
 const getSnapshot = () => Math.floor(Date.now() / MINUTE) * MINUTE;
 const getServerSnapshot = () => null;
 
-/** The current time (to the minute) on the client, `null` during SSR and
+/** The gym's own clock, so a visitor in another time zone still sees whether the doors are open. */
+const atTheGym = (ts: number) => new Date(new Date(ts).toLocaleString("en-US", { timeZone: "America/New_York" }));
+
+/** The current time in Brooklyn (to the minute) on the client, `null` during SSR and
  *  hydration. The site is statically exported, so anything date-dependent
  *  must render a neutral fallback first. */
 export function useNow(): Date | null {
   const ts = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  return ts === null ? null : new Date(ts);
+  return ts === null ? null : atTheGym(ts);
 }
 
 const JS_DAY_TO_WEEKDAY: Weekday[] = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
