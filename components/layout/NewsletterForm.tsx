@@ -39,7 +39,7 @@ export function NewsletterForm() {
           placeholder="you@email.com"
           aria-invalid={status === "error"}
           aria-describedby={status === "error" ? "newsletter-error" : undefined}
-          className="h-12 min-w-0 flex-1 rounded-md border border-line bg-ink/40 px-5 text-base text-bone placeholder:text-bone-faint focus:border-oak focus:outline-none"
+          className="h-12 min-w-0 flex-1 rounded-md border border-line bg-ink/40 px-5 text-base text-bone placeholder:text-bone-faint focus:border-oak"
         />
         <button
           type="submit"
