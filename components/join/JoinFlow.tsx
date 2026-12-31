@@ -15,8 +15,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const STEPS = ["Choose", "Details", "Payment"];
 
 const fieldClass =
-  "h-12 w-full rounded-lg border border-line bg-ink/40 px-4 text-base text-bone placeholder:text-bone-faint focus:border-oak focus:outline-none sm:text-sm";
-const labelClass = "mb-1.5 block text-xs uppercase tracking-wider text-bone-faint";
+  "h-12 w-full rounded-lg border border-line bg-ink/40 px-4 text-base text-bone placeholder:text-bone-faint focus:border-oak focus:outline-none";
+const labelClass = "mb-1.5 block text-sm text-bone-faint";
 
 type Product = { kind: "plan" | "pack"; id: string };
 type Errors = Record<string, string>;
@@ -41,7 +41,7 @@ function Field({
         {...props}
       />
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-1.5 text-xs text-red-300">
+        <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-red-300">
           {error}
         </p>
       )}
@@ -104,7 +104,7 @@ export function JoinFlow() {
         </h2>
         <p className="mx-auto mt-3 max-w-md text-bone-muted">
           Your {itemName.toLowerCase()} is active. Book your first session from the
-          member portal - we&apos;ve emailed your receipt.
+          member portal.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <ButtonLink href="/account">Go to member portal</ButtonLink>
@@ -112,7 +112,7 @@ export function JoinFlow() {
             Book a class
           </ButtonLink>
         </div>
-        <p className="mt-4 text-xs text-bone-faint">Demo only - no payment was taken.</p>
+        <p className="mt-4 text-sm text-bone-faint">Demo only: no payment was taken.</p>
       </Card>
     );
   }
@@ -122,13 +122,13 @@ export function JoinFlow() {
       <p className="eyebrow">Order summary</p>
       <div className="mt-3 flex items-start justify-between gap-4">
         <div>
-          <p className="font-display text-xl uppercase text-bone">{itemName}</p>
-          <p className="text-xs text-bone-faint">
+          <p className="font-display text-xl text-bone">{itemName}</p>
+          <p className="text-sm text-bone-faint">
             {plan
               ? annual
-                ? `Billed annually · ${formatPrice(monthly)}/mo`
-                : "Billed monthly · cancel anytime"
-              : pack && `${pack.classes} ${pack.classes === 1 ? "class" : "classes"} · valid ${pack.validityDays} days`}
+                ? `Billed annually, ${formatPrice(monthly)}/mo`
+                : "Billed monthly, cancel anytime"
+              : pack && `${pack.classes} ${pack.classes === 1 ? "class" : "classes"}, valid ${pack.validityDays} days`}
           </p>
         </div>
         <p className="font-display text-xl text-bone">{formatPrice(dueToday)}</p>
@@ -156,7 +156,7 @@ export function JoinFlow() {
       {plan && (
         <ul className="mt-4 space-y-2 border-t border-line pt-4">
           {plan.perks.slice(0, 4).map((perk) => (
-            <li key={perk} className="flex gap-2.5 text-xs text-bone-muted">
+            <li key={perk} className="flex gap-2.5 text-sm text-bone-muted">
               <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-oak" />
               {perk}
             </li>
@@ -175,7 +175,7 @@ export function JoinFlow() {
               key={label}
               aria-current={i === step ? "step" : undefined}
               className={cn(
-                "relative px-2 py-3 text-center text-[11px] uppercase tracking-wider sm:text-xs",
+                "relative px-2 py-3 text-center text-sm text-sm",
                 i === step ? "text-bone" : i < step ? "text-oak-soft" : "text-bone-faint",
               )}
             >
@@ -201,13 +201,13 @@ export function JoinFlow() {
             >
               {step === 0 && (
                 <div>
-                  <h2 className="font-display text-2xl uppercase text-bone">Choose your plan</h2>
+                  <h2 className="font-display text-2xl text-bone">Choose your plan</h2>
 
                   {/* Billing toggle (plans only) */}
                   <div
                     role="radiogroup"
                     aria-label="Billing period"
-                    className="mt-4 inline-flex rounded-full border border-line bg-ink/40 p-1"
+                    className="mt-4 inline-flex rounded-md border border-line bg-ink/40 p-1"
                   >
                     {[false, true].map((isAnnual) => (
                       <button
@@ -217,11 +217,11 @@ export function JoinFlow() {
                         aria-checked={annual === isAnnual}
                         onClick={() => setPickedAnnual(isAnnual)}
                         className={cn(
-                          "min-h-10 cursor-pointer rounded-full px-4 font-display text-xs uppercase tracking-wider transition-colors",
+                          "min-h-10 cursor-pointer rounded-full px-4 font-display text-sm transition-colors",
                           annual === isAnnual ? "bg-bronze text-ink" : "text-bone-muted hover:text-bone",
                         )}
                       >
-                        {isAnnual ? `Annual · save ${ANNUAL_DISCOUNT * 100}%` : "Monthly"}
+                        {isAnnual ? `Annual, save ${ANNUAL_DISCOUNT * 100}%` : "Monthly"}
                       </button>
                     ))}
                   </div>
@@ -235,7 +235,7 @@ export function JoinFlow() {
                           <label
                             key={p.id}
                             className={cn(
-                              "flex min-h-16 cursor-pointer items-center justify-between gap-4 rounded-xl border px-4 py-3 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-bronze",
+                              "flex min-h-16 cursor-pointer items-center justify-between gap-4 rounded-md border px-4 py-3 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-bronze",
                               active ? "border-bronze bg-bronze/10" : "border-line bg-ink/30 hover:border-oak/50",
                             )}
                           >
@@ -247,24 +247,24 @@ export function JoinFlow() {
                               className="sr-only"
                             />
                             <span>
-                              <span className="flex items-center gap-2 font-display uppercase text-bone">
+                              <span className="flex items-center gap-2 font-display text-bone">
                                 {p.name}
                                 {p.badge && <Badge tone="oak">{p.badge}</Badge>}
                               </span>
-                              <span className="block text-xs text-bone-faint">{p.blurb}</span>
+                              <span className="block text-sm text-bone-faint">{p.blurb}</span>
                             </span>
                             <span className="text-right">
                               <span className="block font-display text-xl text-bone">
                                 {formatPrice(displayPrice(p.priceMonthly, annual))}
                               </span>
-                              <span className="block text-[11px] text-bone-faint">/ month</span>
+                              <span className="block text-sm text-bone-faint">/ month</span>
                             </span>
                           </label>
                         );
                       })}
                     </div>
 
-                    <p className="mt-6 text-xs uppercase tracking-wider text-bone-faint">
+                    <p className="mt-6 text-sm text-bone-faint">
                       Or pay as you go
                     </p>
                     <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -274,7 +274,7 @@ export function JoinFlow() {
                           <label
                             key={p.id}
                             className={cn(
-                              "flex min-h-16 cursor-pointer flex-col justify-center rounded-xl border px-3 py-2.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-bronze",
+                              "flex min-h-16 cursor-pointer flex-col justify-center rounded-md border px-3 py-2.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-bronze",
                               active ? "border-bronze bg-bronze/10" : "border-line bg-ink/30 hover:border-oak/50",
                             )}
                           >
@@ -285,10 +285,10 @@ export function JoinFlow() {
                               onChange={() => setPicked({ kind: "pack", id: p.id })}
                               className="sr-only"
                             />
-                            <span className="font-display text-sm uppercase text-bone">{p.name}</span>
-                            <span className="text-xs text-bone-faint">
+                            <span className="font-display text-sm text-bone">{p.name}</span>
+                            <span className="text-sm text-bone-faint">
                               {formatPrice(p.price)}
-                              {p.classes > 1 && ` · ${formatPrice(perClass(p))}/class`}
+                              {p.classes > 1 && `, ${formatPrice(perClass(p))}/class`}
                             </span>
                           </label>
                         );
@@ -315,7 +315,7 @@ export function JoinFlow() {
                     }
                   }}
                 >
-                  <h2 className="font-display text-2xl uppercase text-bone">Create your account</h2>
+                  <h2 className="font-display text-2xl text-bone">Create your account</h2>
                   <p className="mt-1 text-sm text-bone-muted">
                     Already a member?{" "}
                     <Link href="/login" className="text-oak-soft underline hover:text-bone">
@@ -351,12 +351,12 @@ export function JoinFlow() {
                     if (ok) setDone(true);
                   }}
                 >
-                  <h2 className="flex items-center gap-2 font-display text-2xl uppercase text-bone">
+                  <h2 className="flex items-center gap-2 font-display text-2xl text-bone">
                     <CreditCard className="h-6 w-6 text-oak" />
                     Payment
                   </h2>
-                  <p className="mt-2 rounded-lg border border-bronze/30 bg-bronze/10 px-3 py-2 text-xs text-bone-muted">
-                    Demo checkout - pre-filled with a test card. Please don&apos;t enter
+                  <p className="mt-2 rounded-lg border border-bronze/30 bg-bronze/10 px-3 py-2 text-sm text-bone-muted">
+                    Demo checkout, pre-filled with a test card. Please don&apos;t enter
                     real card details.
                   </p>
                   <div className="mt-5 grid grid-cols-2 gap-4">
@@ -373,7 +373,7 @@ export function JoinFlow() {
                     <Field id="expiry" label="Expiry" placeholder="MM / YY" inputMode="numeric" autoComplete="off" defaultValue="12 / 28" error={errors.expiry} />
                     <Field id="cvc" label="CVC" inputMode="numeric" autoComplete="off" defaultValue="123" error={errors.cvc} />
                   </div>
-                  <p className="mt-4 flex items-center gap-2 text-xs text-bone-faint">
+                  <p className="mt-4 flex items-center gap-2 text-sm text-bone-faint">
                     <Lock className="h-3.5 w-3.5" />
                     {plan
                       ? `You'll be charged ${formatPrice(dueToday)} today, then every ${annual ? "year" : "month"} until you cancel.`

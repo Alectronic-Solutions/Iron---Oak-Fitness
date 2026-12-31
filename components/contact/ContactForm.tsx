@@ -9,9 +9,9 @@ import { cn, EMAIL_RE } from "@/lib/utils";
 
 // text-base on mobile: iOS Safari zooms the page when focusing inputs < 16px.
 const fieldClass =
-  "w-full rounded-lg border border-line bg-ink/40 px-4 py-3 text-base text-bone sm:text-sm placeholder:text-bone-faint focus:border-oak focus:outline-none";
+  "w-full rounded-lg border border-line bg-ink/40 px-4 py-3 text-base text-bone placeholder:text-bone-faint focus:border-oak focus:outline-none";
 const labelClass =
-  "mb-1.5 block text-xs uppercase tracking-wider text-bone-faint";
+  "mb-1.5 block text-sm text-bone-faint";
 const errorFieldClass = "border-red-500/60 focus:border-red-500/60";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -29,7 +29,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.2, ease: EASE }}
-          className="mt-1.5 text-xs text-red-300"
+          className="mt-1.5 text-sm text-red-300"
         >
           {message}
         </motion.p>
@@ -74,11 +74,11 @@ export function ContactForm() {
             <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-500/15 text-emerald-300">
               <Check className="h-7 w-7" />
             </div>
-            <h2 className="mt-4 font-display text-2xl uppercase text-bone">
+            <h2 className="mt-4 font-display text-2xl text-bone">
               Message sent
             </h2>
             <p className="mt-2 text-sm text-bone-muted">
-              Thanks for reaching out - we&apos;ll be in touch within one business
+              Thanks for reaching out. We&apos;ll be in touch within one business
               day.
             </p>
             <Button
@@ -91,8 +91,8 @@ export function ContactForm() {
             >
               Send another
             </Button>
-            <p className="mt-3 text-xs text-bone-faint">
-              Demo only - nothing was actually sent.
+            <p className="mt-3 text-sm text-bone-faint">
+              Demo only: nothing was actually sent.
             </p>
           </motion.div>
         ) : (
@@ -106,7 +106,7 @@ export function ContactForm() {
             className="space-y-4"
             noValidate
           >
-            <h2 className="font-display text-2xl uppercase text-bone">Send a message</h2>
+            <h2 className="font-display text-2xl text-bone">Send a message</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className={labelClass}>
@@ -174,8 +174,8 @@ export function ContactForm() {
             <Button type="submit" size="lg" className="w-full">
               Send message
             </Button>
-            <p className="text-center text-xs text-bone-faint">
-              Demo only - this form doesn&apos;t actually send anything.
+            <p className="text-center text-sm text-bone-faint">
+              Demo only: this form doesn&apos;t actually send anything.
             </p>
           </motion.form>
         )}

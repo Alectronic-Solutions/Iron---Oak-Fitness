@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -20,10 +19,10 @@ function upcoming(now: Date | null): { label: string; day: Weekday; slots: Sched
 
   const today = weekdayOf(now);
   const later = getSlotsByDay(today).filter((s) => s.start > hhmm(now));
-  if (later.length > 0) return { label: "Today at the studio", day: today, slots: later.slice(0, 3) };
+  if (later.length > 0) return { label: "Today", day: today, slots: later.slice(0, 3) };
 
   const tomorrow = WEEKDAYS[(WEEKDAYS.indexOf(today) + 1) % 7];
-  return { label: "Tomorrow at the studio", day: tomorrow, slots: getSlotsByDay(tomorrow).slice(0, 3) };
+  return { label: "Tomorrow", day: tomorrow, slots: getSlotsByDay(tomorrow).slice(0, 3) };
 }
 
 export function TodayAtStudio() {
@@ -32,9 +31,9 @@ export function TodayAtStudio() {
   const status = now ? openStatus(now) : null;
 
   return (
-    <Card className="border-white/10 bg-ink/55 p-5 shadow-2xl backdrop-blur-md sm:p-6">
+    <Card className="p-5 sm:p-7">
       <div className="flex items-center justify-between gap-3">
-        <p className="eyebrow">{label}</p>
+        <h3 className="text-2xl text-bone">{label}</h3>
         {status && (
           <Badge tone={status.open ? "success" : "muted"}>{status.open ? "Open now" : "Closed"}</Badge>
         )}
@@ -48,21 +47,12 @@ export function TodayAtStudio() {
             <li key={slot.id}>
               <Link
                 href={`/schedule?day=${day}&class=${slot.classSlug}`}
-                className="flex items-center gap-3 rounded-xl border border-white/8 bg-ink/50 p-3 transition-colors hover:border-oak/40 sm:gap-4"
+                className="flex items-center gap-3 rounded-md border border-white/8 bg-ink/50 p-3 transition-colors hover:border-oak/40 sm:gap-4"
               >
                 <p className="w-14 shrink-0 font-display text-lg text-bone">{formatTime12(slot.start)}</p>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-display uppercase text-bone">{cls?.title}</p>
-                  <p className="flex items-center gap-1.5 truncate text-xs text-bone-faint">
-                    {coach && (
-                      <Avatar
-                        initials={coach.initials}
-                        image={coach.image}
-                        colorKey={coach.id}
-                        size="sm"
-                        className="h-4 w-4 shrink-0 text-[8px]"
-                      />
-                    )}
+                  <p className="truncate font-display text-bone">{cls?.title}</p>
+                  <p className="flex items-center gap-1.5 truncate text-sm text-bone-faint">
                     {coach?.name}
                   </p>
                 </div>

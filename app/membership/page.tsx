@@ -1,7 +1,7 @@
+import { PageHead } from "@/components/iron/PageHead";
 import { ArrowRight, Check, Minus } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { FaqList } from "@/components/ui/FaqList";
-import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PricingGrid } from "@/components/membership/PricingGrid";
 import { ClassPackCard } from "@/components/membership/ClassPackCard";
@@ -38,7 +38,7 @@ function Cell({ value }: { value: Cell }) {
     return (
       <Minus className="mx-auto h-5 w-5 text-bone-faint" aria-label="Not included" />
     );
-  return <span className="text-xs text-bone sm:text-sm">{value}</span>;
+  return <span className="text-sm text-bone">{value}</span>;
 }
 
 export default function MembershipPage() {
@@ -52,27 +52,11 @@ export default function MembershipPage() {
           __html: serializeJsonLd(membershipOffersSchema(plans)),
         }}
       />
-      {/* Hero */}
-      <section className="grain border-b border-line">
-        <div className="shell py-14 text-center sm:py-20">
-          <p className="eyebrow">Membership</p>
-          <h1 className="mx-auto mt-4 max-w-3xl text-5xl uppercase leading-[0.95] text-bone sm:text-6xl md:text-7xl">
-            Train your way
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-bone-muted">
-            Go unlimited, keep it casual with a class pack, or drop in when it
-            suits. No contracts. No joining fees. Cancel anytime.
-          </p>
-          <ul className="mx-auto mt-6 flex max-w-xl flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-bone-muted">
-            {["First class free", "Freeze up to 2 months", "Switch plans anytime"].map((t) => (
-              <li key={t} className="inline-flex items-center gap-2">
-                <Check className="h-4 w-4 text-oak" />
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <PageHead
+        title="Pay by the month, the pack or the day"
+        description="No joining fee and no contract. Freeze for up to two months a year, or switch plans whenever life changes."
+        stamp={`$${Math.min(...plans.map((p) => p.priceMonthly))}`}
+      />
 
       {/* Plans */}
       <section className="shell py-16 sm:py-24">
@@ -83,7 +67,6 @@ export default function MembershipPage() {
       <section id="compare" className="border-y border-line bg-charcoal py-16 sm:py-24">
         <div className="shell">
           <SectionHeading
-            eyebrow="Compare"
             title="Every plan, side by side"
             align="center"
             className="mb-10"
@@ -93,14 +76,14 @@ export default function MembershipPage() {
             <div className="sticky top-16 z-10 grid grid-cols-[1.3fr_1fr_1fr_1fr] gap-2 border-b border-line bg-charcoal py-3">
               <div />
               {plans.map((p) => (
-                <p key={p.id} className="text-center font-display text-xs uppercase text-bone leading-tight">
+                <p key={p.id} className="text-center font-display text-sm text-bone leading-tight">
                   {p.name}
                 </p>
               ))}
             </div>
             {comparison.map((row) => (
               <div key={row.feature} className="grid grid-cols-[1.3fr_1fr_1fr_1fr] items-center gap-2 border-b border-line py-3 last:border-0">
-                <p className="text-xs leading-snug text-bone-muted">{row.feature}</p>
+                <p className="text-sm leading-snug text-bone-muted">{row.feature}</p>
                 {row.values.map((v, i) => (
                   <div key={i} className="flex justify-center">
                     <Cell value={v} />
@@ -120,7 +103,7 @@ export default function MembershipPage() {
                   {plans.map((p) => (
                     <th
                       key={p.id}
-                      className="px-3 py-4 text-center font-display text-base uppercase text-bone"
+                      className="px-3 py-4 text-center font-display text-base text-bone"
                     >
                       {p.name}
                     </th>
@@ -149,15 +132,12 @@ export default function MembershipPage() {
       {/* Class packs */}
       <section id="packs" className="shell py-16 sm:py-24">
         <SectionHeading
-          eyebrow="No commitment"
           title="Class packs & drop-ins"
-          description="Prefer to pay as you go? Buy a pack and use it whenever - the more you buy, the less you pay per class."
+          description="Prefer to pay as you go? Buy a pack and use it whenever. The more you buy, the less you pay per class."
         />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 md:grid-cols-4">
-          {classPacks.map((pack, i) => (
-            <Reveal key={pack.id} delay={Math.min(i * 0.06, 0.24)}>
-              <ClassPackCard pack={pack} />
-            </Reveal>
+          {classPacks.map((pack) => (
+            <ClassPackCard key={pack.id} pack={pack} />
           ))}
         </div>
       </section>
@@ -165,7 +145,7 @@ export default function MembershipPage() {
       {/* FAQ */}
       <section className="border-t border-line bg-charcoal py-16 sm:py-24">
         <div className="shell max-w-3xl">
-          <SectionHeading eyebrow="Good to know" title="Questions, answered" />
+          <SectionHeading title="Questions, answered" />
           <div className="mt-10">
             <FaqList faqs={faqs} />
           </div>
@@ -176,10 +156,10 @@ export default function MembershipPage() {
       </section>
 
       {/* CTA */}
-      <section className="grain border-t border-line">
+      <section className="border-t border-line">
         <div className="shell py-16 text-center sm:py-20">
           <h2 className="mx-auto max-w-2xl text-3xl uppercase leading-tight text-bone sm:text-5xl">
-            Still deciding?{" "}<br />Try a class free.
+            Still deciding? Try a class free.
           </h2>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <ButtonLink href="/free-trial" size="lg">

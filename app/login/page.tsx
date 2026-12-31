@@ -13,7 +13,7 @@ export const metadata = {
 
 export default function LoginPage() {
   return (
-    <div className="hero-bg">
+    <div className="bg-ink">
       <div className="shell grid min-h-[70vh] place-items-center py-12 sm:py-20">
         <div className="w-full max-w-md">
           <div className="mb-8 text-center">

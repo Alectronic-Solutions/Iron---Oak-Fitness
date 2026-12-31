@@ -25,18 +25,18 @@ export function AppointmentBooker({ trainer }: { trainer: Trainer }) {
     <Card className="p-5 sm:p-6">
       <div className="flex items-center gap-3">
         <CalendarDays className="h-5 w-5 text-oak" />
-        <h2 className="font-display text-xl uppercase text-bone">
+        <h2 className="font-display text-xl text-bone">
           Book a 1-on-1
         </h2>
       </div>
       <p className="mt-1 text-sm text-bone-muted">
-        Pick a time with {trainer.name.split(" ")[0]} - sessions run 60 minutes.
+        Pick a time with {trainer.name.split(" ")[0]}. Sessions run 60 minutes.
       </p>
 
       <div className="mt-6 space-y-5">
         {trainer.availability.map((win) => (
           <div key={win.day}>
-            <p className="text-xs uppercase tracking-wider text-bone-faint">
+            <p className="text-sm text-bone-faint">
               {WEEKDAY_LABELS[win.day]}
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -94,7 +94,7 @@ export function AppointmentBooker({ trainer }: { trainer: Trainer }) {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-200">
+                <div className="flex items-start gap-3 rounded-md border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-200">
                   <Check className="mt-0.5 h-5 w-5 shrink-0" />
                   <span>
                     Your 1-on-1 with {trainer.name} on{" "}
@@ -119,12 +119,12 @@ export function AppointmentBooker({ trainer }: { trainer: Trainer }) {
                 transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               >
                 <div className="flex items-center gap-4">
-                  <Avatar initials={trainer.initials} size="md" image={trainer.image} />
+                  <Avatar initials={trainer.initials} size="md" />
                   <div>
-                    <p className="font-display text-lg uppercase text-bone">
+                    <p className="font-display text-lg text-bone">
                       {trainer.name}
                     </p>
-                    <p className="text-xs text-oak-soft">{trainer.role}</p>
+                    <p className="text-sm text-oak-soft">{trainer.role}</p>
                   </div>
                 </div>
 
@@ -132,7 +132,7 @@ export function AppointmentBooker({ trainer }: { trainer: Trainer }) {
                   <div className="flex items-center justify-between border-b border-line py-2.5 text-sm">
                     <dt className="text-bone-faint">When</dt>
                     <dd className="font-medium text-bone">
-                      {WEEKDAY_LABELS[selected.day]} · {formatTime12(selected.time)}
+                      {WEEKDAY_LABELS[selected.day]}, {formatTime12(selected.time)}
                     </dd>
                   </div>
                   <div className="flex items-center justify-between border-b border-line py-2.5 text-sm">
@@ -155,8 +155,8 @@ export function AppointmentBooker({ trainer }: { trainer: Trainer }) {
                 >
                   Confirm session
                 </Button>
-                <p className="mt-3 text-center text-xs text-bone-faint">
-                  Demo only - no booking is actually made.
+                <p className="mt-3 text-center text-sm text-bone-faint">
+                  Demo only: no booking is actually made.
                 </p>
               </motion.div>
             )}

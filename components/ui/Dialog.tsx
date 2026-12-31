@@ -86,7 +86,7 @@ export function Dialog({
             ref={panelRef}
             tabIndex={-1}
             className={cn(
-              "relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-line bg-charcoal p-6 shadow-2xl outline-none sm:rounded-2xl",
+              "relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-line bg-charcoal p-6 shadow-2xl outline-none sm:rounded-md",
               className,
             )}
             initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
@@ -96,7 +96,7 @@ export function Dialog({
           >
             <div className="flex items-start justify-between gap-4">
               {title && (
-                <h2 className="text-2xl uppercase leading-tight text-bone">
+                <h2 className="text-2xl leading-tight text-bone">
                   {title}
                 </h2>
               )}

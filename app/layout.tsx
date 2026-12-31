@@ -5,6 +5,8 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { SITE_URL, SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION } from "@/lib/site";
+import { DemoChat } from "@/components/DemoChat";
+import { BASE_PATH } from "@/lib/site";
 import DemoNotice from "./DemoNotice";
 
 export const viewport: Viewport = {
@@ -15,23 +17,23 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
-    template: `%s · ${SITE_NAME}`,
+    default: `${SITE_NAME}: ${SITE_TAGLINE}`,
+    template: `%s, ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    title: `${SITE_NAME}: ${SITE_TAGLINE}`,
     description:
-      "A premium boutique gym. Group classes, 1-on-1 personal training, and flexible membership. Book in seconds.",
+      "A small strength gym. Group classes, 1-on-1 personal training, and flexible membership. Book in seconds.",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    title: `${SITE_NAME}: ${SITE_TAGLINE}`,
     description:
-      "A premium boutique gym. Group classes, 1-on-1 personal training, and flexible membership. Book in seconds.",
+      "A small strength gym. Group classes, 1-on-1 personal training, and flexible membership. Book in seconds.",
   },
   manifest: "/manifest.webmanifest",
   // Fictional business: keep it out of search (see DemoNotice).
@@ -46,7 +48,7 @@ export default function RootLayout({
       <body className="bg-ink text-bone antialiased">
         <a
           href="#main-content"
-          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-100 focus-visible:rounded-md focus-visible:bg-bronze focus-visible:px-4 focus-visible:py-2 focus-visible:font-display focus-visible:text-sm focus-visible:uppercase focus-visible:tracking-wider focus-visible:text-ink"
+          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-100 focus-visible:rounded-md focus-visible:bg-bronze focus-visible:px-4 focus-visible:py-2 focus-visible:font-display focus-visible:text-sm focus-focus-visible:tracking-wider focus-visible:text-ink"
         >
           Skip to content
         </a>
@@ -59,6 +61,27 @@ export default function RootLayout({
             <Footer />
             <DemoNotice />
           </div>
+          <DemoChat
+            site="iron-oak"
+            name="Iron & Oak"
+            note="AI assistant for a fictional gym. It can make mistakes, and it can't book you into a class."
+            greeting="Hey! Looking for a class, a price, or a first step? Ask me."
+            starters={["I've never touched a barbell", "What's on tonight?", "Which membership fits 2 classes a week?"]}
+            base={BASE_PATH}
+            pages={{ "/schedule": "the schedule", "/membership": "membership prices", "/free-trial": "the free class form", "/trainers": "the coaches", "/contact": "address and hours" }}
+            theme={{
+              "--chat-main": "#C9A227",
+              "--chat-on-main": "#0E0F11",
+              "--chat-paper": "#1E2126",
+              "--chat-card": "#2F343B",
+              "--chat-ink": "#F4F1EA",
+              "--chat-line": "rgb(244 241 234 / 0.28)",
+              "--chat-radius": "6px",
+              "--chat-font": "var(--font-sans)",
+              "--chat-head-font": "var(--font-display)",
+              "--chat-lift": "4.7rem",
+            }}
+          />
           <MobileCtaBar />
         </MotionProvider>
       </body>

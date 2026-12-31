@@ -40,7 +40,7 @@ export function PortalBookings({ initial }: { initial: MemberBooking[] }) {
           >
             <Card className="p-4">
               <div className="flex items-center gap-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-oak/15 text-oak-soft">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-oak/15 text-oak-soft">
                   {b.type === "appointment" ? (
                     <Dumbbell className="h-5 w-5" />
                   ) : (
@@ -49,11 +49,11 @@ export function PortalBookings({ initial }: { initial: MemberBooking[] }) {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate font-display uppercase text-bone">{b.title}</p>
+                    <p className="truncate font-display text-bone">{b.title}</p>
                     {b.status === "waitlist" && <Badge tone="danger">Waitlist</Badge>}
                   </div>
-                  <p className="mt-0.5 text-xs text-bone-faint">
-                    {b.date} · {b.time} · {b.trainer}
+                  <p className="mt-0.5 text-sm text-bone-faint">
+                    {b.date}, {b.time}, {b.trainer}
                   </p>
                 </div>
                 {confirmId !== b.id && (

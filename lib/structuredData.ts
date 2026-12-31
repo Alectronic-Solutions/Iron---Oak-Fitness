@@ -1,4 +1,4 @@
-import { HOURS, SITE_NAME, SITE_URL, SOCIAL, STUDIO } from "@/lib/site";
+import { HOURS, SITE_NAME, SITE_URL, STUDIO } from "@/lib/site";
 import type { MembershipPlan } from "@/types";
 import type { Trainer } from "@/types";
 
@@ -22,7 +22,7 @@ export function localBusinessSchema() {
     "@type": "ExerciseGym",
     name: SITE_NAME,
     description:
-      "A premium boutique gym offering group classes, 1-on-1 personal training, and flexible membership.",
+      "A small strength gym offering group classes, 1-on-1 personal training, and flexible membership.",
     url: SITE_URL,
     image: `${SITE_URL}/opengraph-image`,
     telephone: STUDIO.phone,
@@ -36,18 +36,12 @@ export function localBusinessSchema() {
       postalCode: STUDIO.postalCode,
       addressCountry: STUDIO.country,
     },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: STUDIO.geo.lat,
-      longitude: STUDIO.geo.lng,
-    },
     openingHoursSpecification: HOURS.map((h) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: h.days,
       opens: h.open,
       closes: h.close,
     })),
-    sameAs: SOCIAL.map((s) => s.href),
   };
 }
 

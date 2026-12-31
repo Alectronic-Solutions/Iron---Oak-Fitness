@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    name: `${SITE_NAME}: ${SITE_TAGLINE}`,
     short_name: SITE_NAME,
     description:
       "Group classes, 1-on-1 coaching, and membership built around you.",

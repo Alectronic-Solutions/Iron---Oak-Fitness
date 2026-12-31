@@ -37,22 +37,22 @@ export function TrainingBooker() {
                 aria-checked={active}
                 onClick={() => setId(t.id)}
                 className={cn(
-                  "relative w-44 shrink-0 snap-start cursor-pointer rounded-xl border p-3 text-left md:w-full",
+                  "relative w-44 shrink-0 snap-start cursor-pointer rounded-md border p-3 text-left md:w-full",
                   active ? "border-oak" : "border-line bg-ink/30 hover:border-oak/50",
                 )}
               >
                 {active && (
                   <motion.span
                     layoutId="coach-active-pill"
-                    className="absolute inset-0 rounded-xl bg-charcoal-2"
+                    className="absolute inset-0 rounded-md bg-charcoal-2"
                     transition={{ type: "spring", stiffness: 700, damping: 36 }}
                   />
                 )}
                 <span className="relative z-10 flex items-center gap-3">
-                  <Avatar initials={t.initials} size="sm" image={t.image} colorKey={t.id} />
+                  <Avatar initials={t.initials} size="sm" />
                   <span className="min-w-0">
-                    <span className="block truncate font-display uppercase text-bone">{t.name}</span>
-                    <span className="block truncate text-xs text-bone-faint">{t.role}</span>
+                    <span className="block truncate font-display text-bone">{t.name}</span>
+                    <span className="block truncate text-sm text-bone-faint">{t.role}</span>
                   </span>
                 </span>
               </button>

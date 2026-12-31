@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { BackToTop } from "./BackToTop";
 import { NewsletterForm } from "./NewsletterForm";
-import { SocialLinks } from "./SocialLinks";
 import { Wordmark } from "./Wordmark";
 import { HOURS, STUDIO, STUDIO_ADDRESS, hoursRange } from "@/lib/site";
 
@@ -52,9 +51,8 @@ export function Footer() {
       <div className="border-b border-line">
         <div className="shell grid gap-6 py-10 md:grid-cols-2 md:items-center md:gap-12">
           <div>
-            <p className="eyebrow">The Iron &amp; Oak letter</p>
-            <h2 className="mt-2 text-2xl uppercase text-bone sm:text-3xl">
-              Training notes, once a month.
+            <h2 className="mt-2 text-2xl text-bone sm:text-3xl">
+              One training note a month
             </h2>
             <p className="mt-2 text-sm text-bone-muted">
               Programming tips, new classes and member events. No spam, ever.
@@ -69,10 +67,8 @@ export function Footer() {
         <div className="col-span-2 sm:col-span-3 lg:col-span-1">
           <Wordmark />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-bone-muted">
-            A boutique strength &amp; conditioning gym. Built on iron, grounded
-            in oak, strength that lasts.
+            A small strength and conditioning gym. Built on iron, grounded in oak.
           </p>
-          <SocialLinks className="mt-5" />
         </div>
 
         {columns.map((col) => (
@@ -129,8 +125,8 @@ export function Footer() {
 
       <div className="border-t border-line">
         {/* Extra bottom padding on mobile clears the fixed action bar. */}
-        <div className="shell flex flex-col gap-4 pb-28 pt-5 text-xs text-bone-faint md:flex-row md:items-center md:justify-between md:pb-5">
-          <p>© {new Date().getFullYear()} Iron &amp; Oak Fitness. All rights reserved.</p>
+        <div className="shell flex flex-col gap-4 pb-28 pt-5 text-sm text-bone-faint md:flex-row md:items-center md:justify-between md:pb-5">
+          <p>Iron &amp; Oak Fitness, Brooklyn</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {legal.map((l) => (
               <Link key={l.href} href={l.href} className="transition-colors hover:text-bone-muted">

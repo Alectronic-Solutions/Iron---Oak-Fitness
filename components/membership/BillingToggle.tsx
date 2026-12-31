@@ -16,7 +16,7 @@ export function BillingToggle({
         type="button"
         onClick={() => onChange(false)}
         className={cn(
-          "min-h-11 cursor-pointer font-display uppercase tracking-widest transition-colors",
+          "min-h-11 cursor-pointer font-display transition-colors",
           !annual ? "text-bone" : "text-bone-faint hover:text-bone-muted",
         )}
       >
@@ -29,7 +29,7 @@ export function BillingToggle({
         aria-checked={annual}
         aria-label="Bill annually"
         onClick={() => onChange(!annual)}
-        className="relative h-6 w-11 cursor-pointer rounded-full border border-line bg-charcoal-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+        className="relative h-6 w-11 cursor-pointer rounded-md border border-line bg-charcoal-2 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
       >
         <motion.span
           layout
@@ -45,7 +45,7 @@ export function BillingToggle({
         type="button"
         onClick={() => onChange(true)}
         className={cn(
-          "min-h-11 cursor-pointer font-display uppercase tracking-widest transition-colors",
+          "min-h-11 cursor-pointer font-display transition-colors",
           annual ? "text-bone" : "text-bone-faint hover:text-bone-muted",
         )}
       >

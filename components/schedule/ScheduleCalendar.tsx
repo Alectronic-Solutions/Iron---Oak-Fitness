@@ -23,7 +23,7 @@ function isWeekday(v: string | null | undefined): v is Weekday {
   return !!v && (WEEKDAYS as string[]).includes(v);
 }
 
-/** The next seven days starting today, or Mon–Sun before hydration. */
+/** The next seven days starting today, or Mon to Sun before hydration. */
 function useDayStrip(now: Date | null) {
   return useMemo(() => {
     if (!now) return WEEKDAYS.map((day) => ({ day, date: null as Date | null }));
@@ -62,11 +62,11 @@ function ClassRow({
       type="button"
       onClick={onClick}
       disabled={isPast}
-      className="group block w-full cursor-pointer rounded-2xl text-left disabled:cursor-not-allowed"
+      className="group block w-full cursor-pointer rounded-md text-left disabled:cursor-not-allowed"
     >
       <div
         className={cn(
-          "relative flex items-stretch overflow-hidden rounded-2xl border border-l-2 border-line bg-charcoal transition-colors duration-150",
+          "relative flex items-stretch overflow-hidden rounded-md border border-l-2 border-line bg-charcoal transition-colors duration-150",
           style?.border,
           !isPast && "group-hover:border-oak/40 group-hover:bg-charcoal-2",
           isPast && "opacity-45",
@@ -77,13 +77,13 @@ function ClassRow({
           <span className="font-display text-lg leading-none text-bone sm:text-xl">
             {formatTime12(slot.start)}
           </span>
-          <span className="text-[11px] text-bone-faint">{cls?.durationMin} min</span>
+          <span className="text-sm text-bone-faint">{cls?.durationMin} min</span>
         </div>
 
         {/* Main */}
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 px-4 py-3.5">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="font-display text-base uppercase tracking-wide text-bone sm:text-lg">
+            <span className="font-display text-base text-bone sm:text-lg">
               {cls?.title ?? slot.classSlug}
             </span>
             {style && (
@@ -92,19 +92,19 @@ function ClassRow({
               </Badge>
             )}
           </div>
-          <p className="flex min-w-0 items-center gap-1.5 text-xs text-bone-faint">
+          <p className="flex min-w-0 items-center gap-1.5 text-sm text-bone-faint">
             {coach && (
               <Avatar
                 initials={coach.initials}
-                image={coach.image}
-                colorKey={coach.id}
+               
+               
                 size="sm"
-                className="h-5 w-5 shrink-0 text-[8px]"
+                className="h-5 w-5 shrink-0 text-sm"
               />
             )}
             <span className="truncate">
               {coach?.name}
-              <span className="hidden sm:inline"> · {cls?.intensity}</span>
+              <span className="hidden sm:inline">, {cls?.intensity}</span>
             </span>
           </p>
           {/* Capacity bar */}
@@ -124,7 +124,7 @@ function ClassRow({
         {/* Status */}
         <div className="flex shrink-0 flex-col items-end justify-center gap-1 py-3.5 pr-4">
           {isPast ? (
-            <span className="text-xs text-bone-faint">Finished</span>
+            <span className="text-sm text-bone-faint">Finished</span>
           ) : isBooked ? (
             <Badge tone="success">
               <Check className="h-3 w-3" />
@@ -135,7 +135,7 @@ function ClassRow({
           ) : (
             <span
               className={cn(
-                "flex items-center gap-1 text-xs",
+                "flex items-center gap-1 text-sm",
                 left <= 3 ? "font-medium text-bronze" : "text-bone-muted",
               )}
             >
@@ -231,19 +231,19 @@ export function ScheduleCalendar() {
                 setActiveId(null);
               }}
               className={cn(
-                "flex min-h-16 min-w-16 shrink-0 cursor-pointer flex-col items-center justify-center rounded-xl border px-3 py-2 transition-colors duration-150",
+                "flex min-h-16 min-w-16 shrink-0 cursor-pointer flex-col items-center justify-center rounded-md border px-3 py-2 transition-colors duration-150",
                 active
                   ? "border-bronze bg-bronze text-ink"
                   : "border-line bg-charcoal text-bone-muted hover:border-oak/40 hover:text-bone",
               )}
             >
-              <span className="font-display text-[11px] uppercase tracking-widest">
+              <span className="font-display text-sm ">
                 {isToday ? "Today" : d}
               </span>
               <span className="font-display text-xl leading-tight">
                 {date ? date.getDate() : d.slice(0, 1)}
               </span>
-              <span className={cn("text-[10px]", active ? "text-ink/70" : "text-bone-faint")}>
+              <span className={cn("text-sm", active ? "text-ink/70" : "text-bone-faint")}>
                 {count} {count === 1 ? "class" : "classes"}
               </span>
             </button>
@@ -266,7 +266,7 @@ export function ScheduleCalendar() {
               aria-pressed={active}
               onClick={() => setFilter(f)}
               className={cn(
-                "min-h-10 shrink-0 cursor-pointer rounded-full border px-4 text-xs font-medium uppercase tracking-wider transition-colors duration-150",
+                "min-h-10 shrink-0 cursor-pointer rounded-md border px-4 text-sm font-medium transition-colors duration-150",
                 active
                   ? "border-bronze bg-bronze/15 text-bronze"
                   : "border-line bg-charcoal text-bone-muted hover:border-oak/40 hover:text-bone",
@@ -280,7 +280,7 @@ export function ScheduleCalendar() {
           <button
             type="button"
             onClick={() => setPickedClass(null)}
-            className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-oak/50 bg-oak/10 px-4 text-xs font-medium uppercase tracking-wider text-oak-soft"
+            className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-md border border-oak/50 bg-oak/10 px-4 text-sm font-medium text-oak-soft"
           >
             {classFilterTitle}
             <X className="h-3.5 w-3.5" aria-hidden />
@@ -291,7 +291,7 @@ export function ScheduleCalendar() {
 
       {/* ── Heading for the chosen day ── */}
       <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
-        <h2 className="font-display text-2xl uppercase text-bone">
+        <h2 className="font-display text-2xl text-bone">
           {WEEKDAY_LABELS[day]}
           {activeDate && (
             <span className="ml-2 text-base text-bone-faint">
@@ -299,7 +299,7 @@ export function ScheduleCalendar() {
             </span>
           )}
         </h2>
-        <p className="text-xs text-bone-faint" aria-live="polite">
+        <p className="text-sm text-bone-faint" aria-live="polite">
           {slots.length} {slots.length === 1 ? "session" : "sessions"}
         </p>
       </div>
@@ -320,8 +320,8 @@ export function ScheduleCalendar() {
           ))}
         </ul>
       ) : (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line bg-charcoal px-6 py-14 text-center">
-          <p className="font-display text-lg uppercase tracking-wider text-bone-muted">
+        <div className="flex flex-col items-center gap-3 rounded-md border border-dashed border-line bg-charcoal px-6 py-14 text-center">
+          <p className="font-display text-lg text-bone-muted">
             No matching classes
           </p>
           <p className="text-sm text-bone-faint">Try another day or clear your filters.</p>
@@ -339,14 +339,14 @@ export function ScheduleCalendar() {
       )}
 
       {/* ── Legend ── */}
-      <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-bone-faint">
+      <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-bone-faint">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-1 w-5 rounded-full bg-bronze" aria-hidden /> Almost full
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-1 w-5 rounded-full bg-red-400/70" aria-hidden /> Waitlist only
         </span>
-        <span>Members book 7 days ahead · cancel free up to 8h before</span>
+        <span>Members book 7 days ahead, cancel free up to 8h before</span>
       </p>
 
       {/* ── Booking dialog ── */}
@@ -371,7 +371,7 @@ export function ScheduleCalendar() {
                   {activeDate
                     ? activeDate.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })
                     : WEEKDAY_LABELS[day]}{" "}
-                  · {formatTime12(activeSlot.start)}–{formatTime12(activeSlot.end)}
+                 , {formatTime12(activeSlot.start)} to {formatTime12(activeSlot.end)}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4 border-b border-line py-3 text-sm">
@@ -380,10 +380,10 @@ export function ScheduleCalendar() {
                   {activeCoach && (
                     <Avatar
                       initials={activeCoach.initials}
-                      image={activeCoach.image}
-                      colorKey={activeCoach.id}
+                     
+                     
                       size="sm"
-                      className="h-6 w-6 text-[9px]"
+                      className="h-6 w-6 text-sm"
                     />
                   )}
                   {activeCoach?.name ?? "-"}
@@ -393,7 +393,7 @@ export function ScheduleCalendar() {
                 <dt className="text-bone-faint">Availability</dt>
                 <dd className="text-right font-medium text-bone">
                   {activeWasFull
-                    ? "Full · waitlist open"
+                    ? "Full, waitlist open"
                     : `${activeLeft} of ${activeSlot.capacity} spots left`}
                 </dd>
               </div>
@@ -402,13 +402,13 @@ export function ScheduleCalendar() {
             {activeBooked ? (
               <div
                 role="status"
-                className="mt-5 flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-200"
+                className="mt-5 flex items-start gap-3 rounded-md border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-200"
               >
                 <Check className="mt-0.5 h-5 w-5 shrink-0" />
                 <span>
                   {activeWasFull
                     ? "You're on the waitlist. We'll text you if a spot opens up."
-                    : "You're booked in. A confirmation is on its way - see you on the floor!"}
+                    : "You're booked in. A confirmation is on its way. See you on the floor!"}
                 </span>
               </div>
             ) : (
@@ -417,8 +417,8 @@ export function ScheduleCalendar() {
               </Button>
             )}
 
-            <div className="mt-4 flex items-center justify-between gap-4 text-xs">
-              <span className="text-bone-faint">Demo only - no booking is made.</span>
+            <div className="mt-4 flex items-center justify-between gap-4 text-sm">
+              <span className="text-bone-faint">Demo only: no booking is made.</span>
               <Link
                 href={`/classes/${activeCls.slug}`}
                 className="inline-flex min-h-11 items-center gap-1 text-oak-soft hover:text-bone"

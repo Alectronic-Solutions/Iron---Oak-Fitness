@@ -29,7 +29,7 @@ export function PricingCard({
           {plan.badge}
         </Badge>
       )}
-      <h3 className="text-2xl uppercase text-bone">{plan.name}</h3>
+      <h3 className="text-2xl text-bone">{plan.name}</h3>
       <p className="mt-1 text-sm text-bone-muted">{plan.blurb}</p>
 
       <div className="relative mt-5 flex items-baseline gap-1.5">
@@ -48,7 +48,7 @@ export function PricingCard({
         <span className="text-sm text-bone-faint">/ month</span>
       </div>
       {annual && (
-        <p className="mt-1 text-xs text-oak-soft">
+        <p className="mt-1 text-sm text-oak-soft">
           Save {formatPrice((plan.priceMonthly - price) * 12)}/year
         </p>
       )}

@@ -23,7 +23,7 @@ export default function JoinPage() {
           </h1>
           <p className="mt-3 flex items-center gap-2 text-sm text-bone-muted">
             <ShieldCheck className="h-4 w-4 text-oak" />
-            No joining fee · no contract · cancel anytime
+            No joining fee, no contract, cancel anytime
           </p>
         </div>
         <JoinFlow />

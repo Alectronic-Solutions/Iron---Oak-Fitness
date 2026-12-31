@@ -11,7 +11,7 @@ export function ClassPackCard({ pack }: { pack: ClassPack }) {
   return (
     <Card className="flex h-full flex-col p-6">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-display text-xl uppercase text-bone">{pack.name}</h3>
+        <h3 className="font-display text-xl text-bone">{pack.name}</h3>
         {!isSingle && (
           <Badge tone="oak">{formatPrice(perClass(pack))}/class</Badge>
         )}
@@ -21,7 +21,7 @@ export function ClassPackCard({ pack }: { pack: ClassPack }) {
         {formatPrice(pack.price)}
       </p>
       <p className="mt-1 flex-1 text-sm text-bone-muted">
-        {isSingle ? "Single class" : `${pack.classes} classes`} · valid{" "}
+        {isSingle ? "Single class" : `${pack.classes} classes`}, valid{" "}
         {pack.validityDays} days
       </p>
 

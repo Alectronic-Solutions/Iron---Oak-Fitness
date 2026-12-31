@@ -42,7 +42,7 @@ export default function CookiesPage() {
     <div className="shell py-12 md:py-24">
       <div className="mx-auto max-w-2xl">
         <p className="eyebrow mb-3">Legal</p>
-        <h1 className="font-display text-4xl uppercase tracking-tight text-bone md:text-5xl">
+        <h1 className="font-display text-4xl uppercase text-bone md:text-5xl">
           Cookie Policy
         </h1>
         <p className="mt-4 text-sm text-bone-muted">
@@ -54,7 +54,7 @@ export default function CookiesPage() {
         </p>
 
         <section className="mt-10">
-          <h2 className="font-display text-lg uppercase tracking-wide text-bone">
+          <h2 className="font-display text-lg text-bone">
             What are cookies?
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-bone-muted">
@@ -68,7 +68,7 @@ export default function CookiesPage() {
         </section>
 
         <section className="mt-10">
-          <h2 className="font-display text-lg uppercase tracking-wide text-bone">
+          <h2 className="font-display text-lg text-bone">
             How we use cookies
           </h2>
           <div className="mt-4 space-y-6">
@@ -78,11 +78,11 @@ export default function CookiesPage() {
                 className="rounded-lg border border-line bg-charcoal-2 p-5"
               >
                 <div className="flex items-center justify-between gap-4">
-                  <h3 className="font-display text-sm uppercase tracking-wide text-bone">
+                  <h3 className="font-display text-sm text-bone">
                     {c.name}
                   </h3>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                    className={`rounded-full px-2.5 py-0.5 text-sm font-medium ${
                       c.canOptOut
                         ? "bg-oak/10 text-oak-soft"
                         : "bg-bone-faint/10 text-bone-muted"
@@ -94,7 +94,7 @@ export default function CookiesPage() {
                 <p className="mt-2 text-sm leading-relaxed text-bone-muted">
                   {c.purpose}
                 </p>
-                <p className="mt-2 text-xs text-bone-faint">
+                <p className="mt-2 text-sm text-bone-faint">
                   Examples: {c.examples}
                 </p>
               </div>
@@ -103,7 +103,7 @@ export default function CookiesPage() {
         </section>
 
         <section className="mt-10">
-          <h2 className="font-display text-lg uppercase tracking-wide text-bone">
+          <h2 className="font-display text-lg text-bone">
             Managing your cookie preferences
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-bone-muted">
@@ -121,7 +121,7 @@ export default function CookiesPage() {
         </section>
 
         <section className="mt-10">
-          <h2 className="font-display text-lg uppercase tracking-wide text-bone">
+          <h2 className="font-display text-lg text-bone">
             Third-party cookies
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-bone-muted">
@@ -133,7 +133,7 @@ export default function CookiesPage() {
         </section>
 
         <section className="mt-10">
-          <h2 className="font-display text-lg uppercase tracking-wide text-bone">
+          <h2 className="font-display text-lg text-bone">
             Changes to this policy
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-bone-muted">
@@ -143,7 +143,7 @@ export default function CookiesPage() {
         </section>
 
         <section className="mt-10">
-          <h2 className="font-display text-lg uppercase tracking-wide text-bone">
+          <h2 className="font-display text-lg text-bone">
             Contact us
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-bone-muted">

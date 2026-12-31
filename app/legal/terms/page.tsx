@@ -92,7 +92,7 @@ export default function TermsPage() {
     <div className="shell py-12 md:py-24">
       <div className="mx-auto max-w-2xl">
         <p className="eyebrow mb-3">Legal</p>
-        <h1 className="font-display text-4xl uppercase tracking-tight text-bone md:text-5xl">
+        <h1 className="font-display text-4xl uppercase text-bone md:text-5xl">
           Terms of Service
         </h1>
         <p className="mt-4 text-sm text-bone-muted">
@@ -107,7 +107,7 @@ export default function TermsPage() {
         <div className="mt-12 space-y-10">
           {sections.map((s) => (
             <section key={s.title}>
-              <h2 className="font-display text-lg uppercase tracking-wide text-bone">
+              <h2 className="font-display text-lg text-bone">
                 {s.title}
               </h2>
               <ul className="mt-3 space-y-2">

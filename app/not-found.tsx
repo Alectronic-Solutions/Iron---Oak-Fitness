@@ -2,10 +2,9 @@ import { ButtonLink } from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
-    <div className="grain relative overflow-hidden">
+    <div className="relative overflow-hidden">
       <div className="shell grid min-h-[75vh] place-items-center py-24 text-center">
         <div>
-          <p className="eyebrow">404 — Page not found</p>
           <p
             className="mt-4 font-display text-[clamp(6rem,20vw,14rem)] leading-none text-line"
             aria-hidden

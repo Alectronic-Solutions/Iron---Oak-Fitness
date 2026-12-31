@@ -39,14 +39,14 @@ export function openStatus(date: Date): { open: boolean; label: string } {
   const today = HOURS.find((h) => h.dayIndexes.includes(date.getDay()));
   const now = hhmm(date);
   if (today && now >= today.open && now < today.close) {
-    return { open: true, label: `Open now · until ${formatTime12(today.close)}` };
+    return { open: true, label: `Open now, until ${formatTime12(today.close)}` };
   }
   if (today && now < today.open) {
-    return { open: false, label: `Closed · opens ${formatTime12(today.open)}` };
+    return { open: false, label: `Closed, opens ${formatTime12(today.open)}` };
   }
   const tomorrow = HOURS.find((h) => h.dayIndexes.includes((date.getDay() + 1) % 7));
   return {
     open: false,
-    label: tomorrow ? `Closed · opens ${formatTime12(tomorrow.open)} tomorrow` : "Closed",
+    label: tomorrow ? `Closed, opens ${formatTime12(tomorrow.open)} tomorrow` : "Closed",
   };
 }

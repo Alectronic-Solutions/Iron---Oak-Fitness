@@ -1,9 +1,10 @@
+import { PageHead } from "@/components/iron/PageHead";
+import PlateMath from "@/components/iron/PlateMath";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, ChevronRight, Clock, Flame, Gift, Users } from "lucide-react";
+import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
-import { Badge } from "@/components/ui/Badge";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -11,7 +12,6 @@ import { ClassCard } from "@/components/schedule/ClassCard";
 import { classes, getClass } from "@/lib/data/classes";
 import { getTrainer } from "@/lib/data/trainers";
 import { getSlotsForClass, spotsLeft } from "@/lib/data/schedule";
-import { CATEGORY_STYLE } from "@/lib/categories";
 import { formatTime12, pageMetadata } from "@/lib/site";
 import { courseSchema, serializeJsonLd } from "@/lib/structuredData";
 import { byWeekday, WEEKDAY_LABELS } from "@/lib/utils";
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const cls = getClass(slug);
   if (!cls) return { title: "Class" };
   return pageMetadata({
-    title: `${cls.title} - ${cls.category} class`,
+    title: `${cls.title} (${cls.category.toLowerCase()} class)`,
     description: `${cls.tagline} ${cls.description}`,
     path: `/classes/${cls.slug}`,
   });
@@ -47,7 +47,6 @@ export default async function ClassDetailPage({ params }: Params) {
     .filter((c) => c.slug !== cls.slug)
     .sort((a, b) => Number(b.category === cls.category) - Number(a.category === cls.category))
     .slice(0, 3);
-  const style = CATEGORY_STYLE[cls.category];
 
   return (
     <div>
@@ -56,39 +55,24 @@ export default async function ClassDetailPage({ params }: Params) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(courseSchema(cls)) }}
       />
 
-      <section className="grain border-b border-line">
-        <div className="shell py-8 sm:py-14">
+      <PageHead
+        before={
           <Breadcrumbs
             items={[
               { name: "Classes", path: "/classes" },
               { name: cls.title, path: `/classes/${cls.slug}` },
             ]}
           />
-          <div className="mt-6 max-w-3xl">
-            <Badge tone={style.tone}>{cls.category}</Badge>
-            <h1 className="mt-4 text-5xl uppercase leading-none text-bone sm:text-6xl md:text-7xl">
-              {cls.title}
-            </h1>
-            <p className="mt-3 text-lg text-oak-soft sm:text-xl">{cls.tagline}</p>
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-bone-muted">
-              <span className="inline-flex items-center gap-2">
-                <Clock className="h-4 w-4 text-oak" />
-                {cls.durationMin} minutes
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Flame className="h-4 w-4 text-oak" />
-                {cls.intensity === "All levels" ? "All levels" : `${cls.intensity} intensity`}
-              </span>
-              {capacity && (
-                <span className="inline-flex items-center gap-2">
-                  <Users className="h-4 w-4 text-oak" />
-                  Max {capacity} people
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
+        }
+        title={cls.title}
+        description={cls.tagline}
+        stamp={`${cls.durationMin}'`}
+      >
+        <p className="mt-4 text-lg text-bone">
+          {cls.category}. {cls.durationMin} minutes, {cls.intensity === "All levels" ? "all levels" : `${cls.intensity.toLowerCase()} effort`}
+          {capacity && `, up to ${capacity} people`}.
+        </p>
+      </PageHead>
 
       <div className="shell grid grid-cols-1 gap-10 py-10 sm:py-14 md:grid-cols-[minmax(0,1fr)_300px] lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16">
         {/* Main */}
@@ -100,11 +84,7 @@ export default async function ClassDetailPage({ params }: Params) {
           <div className="mt-10 grid gap-8 sm:grid-cols-2">
             <div>
               <h2 className="eyebrow">What you&apos;ll work on</h2>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {cls.focus.map((f) => (
-                  <Badge key={f}>{f}</Badge>
-                ))}
-              </div>
+              <p className="mt-3 text-lg text-bone-muted">{cls.focus.join(", ")}</p>
             </div>
             <div>
               <h2 className="eyebrow">What to bring</h2>
@@ -119,24 +99,13 @@ export default async function ClassDetailPage({ params }: Params) {
             </div>
           </div>
 
-          <Card className="mt-10 flex items-start gap-4 border-oak/30 bg-oak/5 p-5">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-oak/15 text-oak-soft">
-              <Gift className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="font-display uppercase text-bone">First time at Iron &amp; Oak?</p>
-              <p className="mt-1 text-sm text-bone-muted">
-                Your first class is free. Arrive 10 minutes early and we&apos;ll
-                show you around.
-              </p>
-              <Link
-                href="/free-trial"
-                className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm text-oak-soft hover:text-bone"
-              >
-                Claim your free class <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </Card>
+          <div className="mt-10 border-l-4 border-oak pl-5">
+            <h2 className="text-2xl text-bone">First time at Iron &amp; Oak?</h2>
+            <p className="mt-2 text-lg text-bone-muted">Your first class is free. Come 10 minutes early and we&apos;ll show you around.</p>
+            <Link href="/free-trial" className="mt-2 inline-flex min-h-11 items-center text-lg text-oak-soft underline underline-offset-4 hover:text-bone">
+              Book your free class
+            </Link>
+          </div>
         </div>
 
         {/* Sidebar */}
@@ -144,13 +113,12 @@ export default async function ClassDetailPage({ params }: Params) {
           <Card className="p-6 md:sticky md:top-24">
             {coach && (
               <Link href={`/trainers/${coach.slug}`} className="group flex items-center gap-4">
-                <Avatar initials={coach.initials} size="md" image={coach.image} colorKey={coach.id} />
+                <Avatar initials={coach.initials} size="md" />
                 <div>
-                  <p className="text-[11px] uppercase tracking-wider text-bone-faint">Lead coach</p>
-                  <p className="font-display text-lg uppercase text-bone transition-colors group-hover:text-oak-soft">
+                  <p className="font-display text-lg text-bone transition-colors group-hover:text-oak-soft">
                     {coach.name}
                   </p>
-                  <p className="text-xs text-oak-soft">{coach.role}</p>
+                  <p className="text-sm text-oak-soft">{coach.role}</p>
                 </div>
               </Link>
             )}
@@ -174,7 +142,7 @@ export default async function ClassDetailPage({ params }: Params) {
                         </span>
                       </span>
                       <span className="flex items-center gap-2">
-                        <span className={left === 0 ? "text-xs text-red-300" : left <= 3 ? "text-xs text-bronze" : "text-xs text-bone-faint"}>
+                        <span className={left === 0 ? "text-sm text-red-300" : left <= 3 ? "text-sm text-bronze" : "text-sm text-bone-faint"}>
                           {left === 0 ? "Waitlist" : `${left} left`}
                         </span>
                         <ChevronRight className="h-4 w-4 text-bone-faint group-hover:text-oak-soft" />
@@ -192,6 +160,8 @@ export default async function ClassDetailPage({ params }: Params) {
         </aside>
       </div>
 
+      {cls.category === "Strength" && <PlateMath />}
+
       {/* Related */}
       <section className="border-t border-line bg-charcoal py-14 sm:py-20">
         <div className="shell">
@@ -201,7 +171,7 @@ export default async function ClassDetailPage({ params }: Params) {
               All classes <ArrowRight className="h-4 w-4" />
             </ButtonLink>
           </div>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((c) => (
               <ClassCard key={c.slug} fitnessClass={c} />
             ))}

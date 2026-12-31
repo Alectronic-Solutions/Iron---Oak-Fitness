@@ -12,7 +12,7 @@ export function Card({ className, interactive, glass, ...props }: CardProps) {
   return (
     <div
       className={cn(
-        "rounded-2xl border border-line bg-charcoal",
+        "rounded-md border border-line bg-charcoal",
         glass && "bg-white/5 backdrop-blur-sm border-white/8",
         interactive &&
           "transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/40",

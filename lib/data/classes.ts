@@ -77,7 +77,7 @@ export const classes: FitnessClass[] = [
     durationMin: 45,
     coachId: "darius",
     focus: ["Power", "Speed", "Athleticism"],
-    whatToBring: ["Trainers", "Water", "Game face"],
+    whatToBring: ["Running shoes", "Water", "Game face"],
   },
   {
     slug: "oak-flow",
