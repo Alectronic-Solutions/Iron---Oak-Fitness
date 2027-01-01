@@ -1,7 +1,9 @@
 import Link from "next/link";
 import BarLoad from "@/components/iron/BarLoad";
 import { TodayAtStudio } from "@/components/schedule/TodayAtStudio";
-import { Avatar } from "@/components/ui/Avatar";
+import { CoachPhoto } from "@/components/trainers/CoachPhoto";
+import { EffortTrace } from "@/components/iron/EffortTrace";
+import alive from "@/components/iron/alive.module.css";
 import { ButtonLink } from "@/components/ui/Button";
 import { classes } from "@/lib/data/classes";
 import { classPacks, plans } from "@/lib/data/plans";
@@ -45,15 +47,17 @@ export default function Home() {
       <section className="border-t border-line bg-charcoal">
         <div className="shell py-16 sm:py-24">
           <h2 className="max-w-2xl text-4xl uppercase text-bone sm:text-5xl">Eight classes, from heavy to horizontal</h2>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-bone-muted">The line shows how hard each one feels, from the first minute to the last.</p>
           <ul className="mt-10 border-t border-line">
             {classes.map((c) => (
               <li key={c.slug} className="border-b border-line">
-                <Link href={`/classes/${c.slug}`} className="group grid gap-x-6 gap-y-1 py-5 sm:grid-cols-[1fr_1.4fr_13rem] sm:items-baseline">
-                  <h3 className="text-3xl uppercase text-bone group-hover:text-oak-soft">{c.title}</h3>
-                  <p className="text-lg text-bone-muted">{c.tagline}</p>
-                  <p className="text-base text-bone-muted">
-                    {c.durationMin} min, {c.intensity === "All levels" ? "all levels" : `${c.intensity.toLowerCase()} effort`}
-                  </p>
+                <Link href={`/classes/${c.slug}`} className="group grid gap-x-10 gap-y-3 py-6 sm:grid-cols-2 sm:items-center lg:grid-cols-[1fr_1.1fr_7.5rem]">
+                  <div>
+                    <h3 className="text-3xl uppercase text-bone group-hover:text-oak-soft">{c.title}</h3>
+                    <p className="mt-1 text-lg text-bone-muted">{c.tagline}</p>
+                  </div>
+                  <EffortTrace c={c} />
+                  <p className="text-base text-bone-muted sm:col-start-2 lg:col-start-3 lg:text-right">{c.durationMin} minutes</p>
                 </Link>
               </li>
             ))}
@@ -90,15 +94,13 @@ export default function Home() {
       <section className="bg-ink">
         <div className="shell py-16 sm:py-24">
           <h2 className="text-4xl uppercase text-bone sm:text-5xl">The people watching your form</h2>
-          <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
             {trainers.map((t) => (
               <li key={t.id}>
-                <Link href={`/trainers/${t.slug}`} className="group flex items-center gap-4 lg:block">
-                  <Avatar initials={t.initials} size="xl" />
-                  <span className="block lg:mt-4">
-                    <span className="block font-display text-2xl text-bone group-hover:text-oak-soft">{t.name}</span>
-                    <span className="block text-base text-bone-muted">{t.role}</span>
-                  </span>
+                <Link href={`/trainers/${t.slug}`} className="group block">
+                  <CoachPhoto trainer={t} sizes="(min-width: 1024px) 15rem, (min-width: 640px) 33vw, 50vw" />
+                  <span className="mt-4 block font-display text-2xl text-bone group-hover:text-oak-soft">{t.name}</span>
+                  <span className="block text-base text-bone-muted">{t.role}</span>
                 </Link>
               </li>
             ))}
@@ -112,9 +114,9 @@ export default function Home() {
             <h2 className="text-4xl uppercase text-bone sm:text-5xl">Your first hour here</h2>
             <ButtonLink href="/free-trial" size="lg" className="mt-8">Book a free class</ButtonLink>
           </div>
-          <ol className="space-y-7">
+          <ol className={`${alive.hour} space-y-9`}>
             {firstVisit.map((s) => (
-              <li key={s.title} className="border-t-2 border-oak pt-4">
+              <li key={s.title}>
                 <h3 className="text-2xl text-bone">{s.title}</h3>
                 <p className="mt-2 text-lg leading-relaxed text-bone-muted">{s.body}</p>
               </li>

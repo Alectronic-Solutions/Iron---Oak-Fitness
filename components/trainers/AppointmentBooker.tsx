@@ -119,7 +119,7 @@ export function AppointmentBooker({ trainer }: { trainer: Trainer }) {
                 transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               >
                 <div className="flex items-center gap-4">
-                  <Avatar initials={trainer.initials} size="md" />
+                  <Avatar initials={trainer.initials} coach={trainer.id} size="md" />
                   <div>
                     <p className="font-display text-lg text-bone">
                       {trainer.name}

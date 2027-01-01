@@ -55,6 +55,10 @@ const PHOTOS = [
   ["Ivan S", "ivan-s"],
   ["FWStudio", "fwstudio-33348"],
   ["Pixabay", "pixabay"],
+  ["Felix", "felix-57767809"],
+  ["Yan Krukau", "yankrukov"],
+  ["Miguel González", "mikegles"],
+  ["Mikhail Nilov", "mikhail-nilov"],
 ];
 
 export function Footer() {

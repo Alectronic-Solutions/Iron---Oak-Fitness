@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
+import { CoachPhoto } from "@/components/trainers/CoachPhoto";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { AppointmentBooker } from "@/components/trainers/AppointmentBooker";
 import { CertificationList } from "@/components/trainers/CertificationList";
@@ -52,9 +53,10 @@ export default async function TrainerProfilePage({ params }: Params) {
       />
       <div className="shell grid grid-cols-1 gap-10 py-10 sm:py-14 md:grid-cols-[minmax(0,1fr)_300px] lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
         <div>
-                        <p className="max-w-2xl text-lg leading-relaxed text-bone-muted">
-              {trainer.bio}
-            </p>
+          <div className="grid gap-6 sm:grid-cols-[15rem_1fr] sm:items-end sm:gap-10">
+            <CoachPhoto trainer={trainer} sizes="(min-width: 640px) 15rem, 100vw" className="max-w-xs" />
+            <p className="max-w-2xl text-lg leading-relaxed text-bone-muted">{trainer.bio}</p>
+          </div>
             <div className="mt-10">
               <h2 className="eyebrow">Specialties</h2>
               <SpecialtyBadges specialties={trainer.specialties} />

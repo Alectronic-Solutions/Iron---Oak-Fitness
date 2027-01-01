@@ -1,0 +1,31 @@
+/* Movement below the opening. Everything here is tied to the scroll, only moves transform, clip or line length,
+   and is simply finished where the browser has no scroll timelines or the visitor asked for less motion. */
+.trace { display: block; width: 100%; height: 3.5rem; overflow: visible; }
+.trace path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.base { stroke: var(--color-line); stroke-width: 1; }
+.line { stroke: var(--color-oak); stroke-width: 2; }
+.fill { fill: var(--color-oak) !important; opacity: 0.13; }
+.reveal { clip-path: inset(-6px -6px -6px -6px); }
+
+.coach { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; background: var(--color-charcoal-2); }
+.coach img { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; object-fit: cover; }
+
+.hour { position: relative; }
+.hour::before, .hour::after { content: ""; position: absolute; left: 0; top: 0.5rem; bottom: 0; width: 3px; background: var(--color-line); }
+.hour::after { background: var(--color-oak); transform-origin: top; }
+.hour > li { position: relative; padding-left: 2rem; }
+.hour > li::before { content: ""; position: absolute; z-index: 1; left: -6px; top: 0.55rem; width: 15px; height: 15px; border-radius: 50%; background: var(--color-oak); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal { animation: draw linear both; animation-timeline: view(); animation-range: entry 60% cover 45%; }
+    .coach img { animation: drift linear both; animation-timeline: view(); }
+    .hour { view-timeline: --hour; }
+    .hour::after { animation: grow linear both; animation-timeline: --hour; animation-range: entry 40% cover 60%; }
+    .hour > li::before { animation: pop linear both; animation-timeline: view(); animation-range: cover 22% cover 30%; }
+  }
+}
+@keyframes draw { from { clip-path: inset(-6px 100% -6px -6px); } }
+@keyframes drift { from { transform: translateY(-5%); } to { transform: translateY(5%); } }
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes pop { from { transform: scale(0.35); } }

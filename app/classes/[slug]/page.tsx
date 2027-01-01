@@ -113,7 +113,7 @@ export default async function ClassDetailPage({ params }: Params) {
           <Card className="p-6 md:sticky md:top-24">
             {coach && (
               <Link href={`/trainers/${coach.slug}`} className="group flex items-center gap-4">
-                <Avatar initials={coach.initials} size="md" />
+                <Avatar initials={coach.initials} coach={coach.id} size="md" />
                 <div>
                   <p className="font-display text-lg text-bone transition-colors group-hover:text-oak-soft">
                     {coach.name}

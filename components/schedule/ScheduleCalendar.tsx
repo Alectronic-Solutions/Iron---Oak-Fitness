@@ -95,6 +95,7 @@ function ClassRow({
             {coach && (
               <Avatar
                 initials={coach.initials}
+                coach={coach.id}
                
                
                 size="sm"
@@ -244,7 +245,7 @@ export function ScheduleCalendar() {
               <span className="font-display text-xl leading-tight">
                 {date ? date.getDate() : d.slice(0, 1)}
               </span>
-              <span className={cn("text-sm", active ? "text-ink/70" : "text-bone-faint")}>
+              <span className={cn("text-sm", active ? "text-ink" : "text-bone-faint")}>
                 {count} {count === 1 ? "class" : "classes"}
               </span>
             </button>
@@ -381,6 +382,7 @@ export function ScheduleCalendar() {
                   {activeCoach && (
                     <Avatar
                       initials={activeCoach.initials}
+                      coach={activeCoach.id}
                      
                      
                       size="sm"

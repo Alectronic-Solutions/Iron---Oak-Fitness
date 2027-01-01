@@ -49,7 +49,7 @@ export function TrainingBooker() {
                   />
                 )}
                 <span className="relative z-10 flex items-center gap-3">
-                  <Avatar initials={t.initials} size="sm" />
+                  <Avatar initials={t.initials} coach={t.id} size="sm" />
                   <span className="min-w-0">
                     <span className="block truncate font-display text-bone">{t.name}</span>
                     <span className="block truncate text-sm text-bone-faint">{t.role}</span>
