@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { ButtonLink } from "@/components/ui/Button";
 import { useScrollVar } from "@/lib/useScrollVar";
 import type { Path } from "@/lib/photo-gl";
 import css from "./iron.module.css";
@@ -17,7 +16,7 @@ const STAGES = [
 // A slow walk in toward the bar.
 const camera: Path = (i, p) => (i === 0 ? { z: 0.35 * p, zoom: 1 + 0.18 * p } : { z: 0.25 * p, zoom: 1.02 + 0.05 * p });
 
-/** The home opening: one training session in four real photographs, from a loaded bar to plates back on the rack. */
+/** Under the opening film: one training session in four real photographs, from a loaded bar to plates back on the rack. */
 export default function BarLoad() {
   const track = useRef<HTMLDivElement>(null);
   const scene = useRef<HTMLDivElement>(null);
@@ -34,18 +33,10 @@ export default function BarLoad() {
   return (
     <div ref={track} className={css.track}>
       <div ref={scene} className={css.scene}>
-        <PhotoScene handle={photos} dir="bar" count={4} path={camera} atPhone={[0.5, 0.7]} className={css.gym} />
+        <PhotoScene lazy handle={photos} dir="bar" count={4} path={camera} atPhone={[0.5, 0.7]} className={css.gym} />
         <div className="shell relative z-10 grid gap-6 pt-8 sm:pt-12 lg:grid-cols-[1.25fr_1fr] lg:items-end">
-          <h1 className="text-[3.4rem] uppercase text-bone min-[400px]:text-6xl sm:text-7xl lg:text-8xl">Strength, grounded.</h1>
-          <div>
-            <p className="max-w-md text-lg leading-relaxed text-bone-muted">
-              Coached barbell, conditioning and mobility classes in Port Halden. Your first class is free.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <ButtonLink href="/free-trial" size="lg">Book a free class</ButtonLink>
-              <ButtonLink href="/schedule" variant="secondary" size="lg" className="hidden sm:inline-flex">See the schedule</ButtonLink>
-            </div>
-          </div>
+          <h2 className="text-5xl uppercase text-bone sm:text-6xl lg:text-7xl">From the first plate to the last</h2>
+          <p className="max-w-md text-lg leading-relaxed text-bone-muted">One hour on the floor, in the order it happens.</p>
         </div>
         <div className={css.count}>
           <p className={css.num}>{s.big}</p>

@@ -67,3 +67,7 @@ On Windows, `npm run` fails in this folder because cmd treats the `&` in
 
 Real Stripe billing/checkout, authentication, a database, and a staff admin
 dashboard. The codebase is structured so these can be added without rework.
+
+## The opening video
+
+`components/iron/OpeningVideo.tsx` plays `public/video/opening.mp4` (and `opening-p.mp4`, an upright cut for phones) behind the home page heading. The first frame is a plain picture (`opening.avif`), so the page is complete without the video. It loads after the page, pauses off screen, has a pause button, and never loads with reduced motion or data saver. Layout is in `opening.css` beside it. The scroll scene sits right below in a `.follow` wrapper that fades it in.

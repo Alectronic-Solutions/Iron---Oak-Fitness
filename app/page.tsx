@@ -1,5 +1,6 @@
 import Link from "next/link";
 import BarLoad from "@/components/iron/BarLoad";
+import { OpeningVideo } from "@/components/iron/OpeningVideo";
 import { TodayAtStudio } from "@/components/schedule/TodayAtStudio";
 import { CoachPhoto } from "@/components/trainers/CoachPhoto";
 import { EffortTrace } from "@/components/iron/EffortTrace";
@@ -30,7 +31,24 @@ const firstVisit = [
 export default function Home() {
   return (
     <>
-      <BarLoad />
+      <section className="opening" aria-labelledby="hero-heading">
+        <OpeningVideo />
+        <div className="shell opening-words grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-12">
+          <h1 id="hero-heading" className="text-[3.4rem] uppercase leading-[0.9] text-bone min-[400px]:text-6xl sm:text-8xl xl:text-[8.5rem]">Strength, grounded.</h1>
+          <div>
+            <p className="max-w-md text-lg leading-relaxed text-bone md:text-xl md:leading-relaxed">
+              Coached barbell, conditioning and mobility classes in Port Halden. Your first class is free.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink href="/free-trial" size="lg">Book a free class</ButtonLink>
+              <ButtonLink href="/schedule" variant="secondary" size="lg">See the schedule</ButtonLink>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div className="follow">
+        <BarLoad />
+      </div>
 
       <section className="bg-ink">
         <div className="shell grid gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
