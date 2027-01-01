@@ -16,7 +16,7 @@ export default function ContactPage() {
       <PageHead
         title="142 Kiln Street"
         description="Ask us anything, or just walk in. Somebody is at the front desk whenever the doors are open."
-        stamp="142"
+        photo={6}
       />
 
       <div className="shell grid gap-8 py-10 sm:py-14 md:grid-cols-2 lg:gap-12">

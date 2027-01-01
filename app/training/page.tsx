@@ -30,7 +30,7 @@ export default function TrainingPage() {
       <PageHead
         title="One coach, one hour, one plan"
         description="Your coach writes the program, watches every rep, and logs the numbers so you don't have to."
-        stamp="1:1"
+        photo={0}
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <ButtonLink href="#book" size="lg">Book a session</ButtonLink>

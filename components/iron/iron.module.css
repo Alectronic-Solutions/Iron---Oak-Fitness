@@ -8,40 +8,36 @@
 
 /* Home: the bar loads as you scroll. */
 .track { position: relative; height: 250svh; }
-.scene { --p: 0; position: sticky; top: 4rem; height: calc(100svh - 4rem); overflow: clip; display: grid; align-content: start; background: #131210; }
+.scene { --p: 0; position: sticky; top: 4rem; height: calc(100svh - 4rem - var(--sample-bar)); overflow: clip; display: grid; align-content: start; background: #131210; }
 .scene .gym { position: absolute; inset: 0; }
-.gym picture { display: contents; }
-.gym img, .gym canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-.gym::after { content: ""; position: absolute; inset: 0 0 auto; height: 62%; background: linear-gradient(#0e0f11 12%, #0e0f11d9 42%, #0e0f1100); }
+.gym::after { content: ""; position: absolute; inset: 0 0 auto; height: 72%; background: linear-gradient(#0e0f11e6 12%, #0e0f11b8 48%, #0e0f1100); }
 .world { position: absolute; left: 50%; top: 46%; transform-style: preserve-3d; scale: var(--fit, 0.62); transform: rotateX(-11deg) rotateY(-45deg); }
 .floor {
   position: absolute; left: -900px; top: 118px; width: 1800px; height: 1300px; margin-top: -650px; transform: translateY(0) rotateX(90deg);
-  background: radial-gradient(closest-side, transparent 45%, #14130f 100%), repeating-linear-gradient(90deg, #7a4f22 0 2px, transparent 2px 130px), linear-gradient(90deg, #b07a3c, #c08a4b 30%, #a87234 60%, #b98445);
+  background: radial-gradient(closest-side, #0000 30%, #16171a 100%), var(--floor) center / 900px auto;
 }
-.count { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 5.9rem; z-index: 2; max-width: 21rem; }
+.count { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 7.4rem; z-index: 2; max-width: 21rem; }
 
-.num { font: 700 4.5rem/0.9 var(--font-display); color: #0e0f11; }
-.num small { font-size: 1.5rem; }
+.num { font: 700 3.5rem/1 var(--font-display); color: #0e0f11; }
 .note { margin-top: 0.4rem; color: #0e0f11; font-size: 1rem; line-height: 1.45; font-weight: 500; }
 .count { background: #cda06a; padding: 0.7rem 0.9rem; }
-@media (max-width: 767px) { .count { right: 5.4rem; display: flex; gap: 0.8rem; align-items: center; } .count .num { font-size: 2.6rem; white-space: nowrap; } .num small { font-size: 1rem; } .note { margin: 0; font-size: 0.9375rem; line-height: 1.35; } }
-@media (min-width: 768px) { .count { padding: 1rem 1.15rem; left: max(2.5rem, calc(50vw - 37.5rem)); bottom: 2.5rem; } .num { font-size: 6rem; } }
+@media (max-width: 767px) { .count { right: 5.4rem; display: flex; gap: 0.8rem; align-items: center; } .count .num { font-size: 1.9rem; white-space: nowrap; } .note { margin: 0; font-size: 0.9375rem; line-height: 1.35; } }
+@media (min-width: 768px) { .count { padding: 1rem 1.15rem; left: auto; right: max(2.5rem, calc(50vw - 37.5rem)); bottom: 7.75rem; width: 21rem; } .num { font-size: 4.25rem; } }
 
 /* Plate calculator */
 .calcView { position: relative; height: 300px; perspective: 1000px; overflow: clip; background: linear-gradient(#14161a, #1b1a18); }
 .calcView .world { --fit: 0.6; top: 42%; left: 50%; }
 @media (min-width: 768px) { .calcView { height: 420px; } .calcView .world { --fit: 0.9; } }
 
-/* Page headers: one plate that rolls along an oak floor as you scroll. */
-.head { overflow: clip; background: linear-gradient(#0e0f11, #191816); }
-.lane { --p: 0; position: relative; height: 190px; perspective: 800px; }
-.lane::after { content: ""; position: absolute; left: -100vw; right: -100vw; bottom: 0; height: 26px; background: linear-gradient(#c89455, #8d5d2a); }
-.roll { position: absolute; bottom: 104px; left: 84px; transform-style: preserve-3d; transform: translateX(calc(var(--p) * min(46vw, 260px))) rotateY(-32deg) rotateZ(calc(var(--p) * 175deg - 12deg)); scale: 0.66; transform-origin: 0 0; }
-.stamp { position: absolute; width: 236px; margin: -118px; height: 236px; transform: translateZ(17px); display: grid; align-content: start; justify-items: center; padding-top: 19px; font: 700 2.5rem/1 var(--font-display); color: #f4f1ea; }
-@media (min-width: 1024px) { .lane { height: 100%; min-height: 330px; } .roll { scale: 1; bottom: 144px; left: 120px; } }
+/* Page headers: a photo from the gym floor that runs to the edge of the screen. */
+.head { overflow: clip; background: #141517; }
+.lane { --p: 0; position: relative; height: 230px; margin-inline: calc(-1 * var(--out)); --out: 1.25rem; }
+.lane .shot { position: absolute; inset: 0; }
+@media (min-width: 640px) and (max-width: 1023px) { .lane { height: 320px; } }
+@media (min-width: 768px) { .lane { --out: 2rem; } }
+@media (min-width: 1024px) { .lane { --out: calc(max(0px, (100vw - 80rem) / 2) + 2.5rem); height: 100%; min-height: 400px; margin-left: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   .track { height: auto; }
-  .scene { --p: 1; position: relative; top: 0; min-height: 46rem; }
-  .lane { --p: 0.12; }
+  .scene { position: relative; top: 0; min-height: 46rem; }
 }

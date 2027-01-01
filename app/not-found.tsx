@@ -7,7 +7,7 @@ export default function NotFound() {
       <PageHead
         title="Nobody racked this page"
         description="The address is wrong or the page moved. The schedule is probably what you came for."
-        stamp="404"
+        photo={9}
       />
       <div className="shell flex flex-wrap gap-3 py-10 sm:py-16">
         <ButtonLink href="/schedule">See the schedule</ButtonLink>

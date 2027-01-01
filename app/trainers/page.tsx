@@ -19,7 +19,7 @@ export default function TrainersPage() {
       <PageHead
         title="Five coaches. Pick the one who fits."
         description="Read who does what, then book an hour. If you can't decide, the free consult sorts it out."
-        stamp={String(trainers.length)}
+        photo={2}
       />
       <div className="shell py-10 sm:py-16">
         <ul className="divide-y divide-line border-y border-line">

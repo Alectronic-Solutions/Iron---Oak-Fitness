@@ -32,7 +32,7 @@ export default function AboutPage() {
       <PageHead
         title="It started in a garage"
         description="A handful of barbells and one stubborn belief: great coaching changes everything. We opened on Kiln Street in 2019, and that belief still runs the room."
-        stamp="2019"
+        photo={7}
       />
 
       <section className="bg-oak-soft text-ink">

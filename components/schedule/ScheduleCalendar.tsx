@@ -165,7 +165,9 @@ export function ScheduleCalendar() {
   const [activeId, setActiveId] = useState<string | null>(null);
 
   const today = now ? weekdayOf(now) : null;
-  const day: Weekday = pickedDay ?? (isWeekday(paramDay) ? paramDay : today ?? "Mon");
+  // Once today's last class has started, open on tomorrow instead of a list of finished classes.
+  const doneToday = !!now && !!today && getSlotsByDay(today).every((s) => s.start <= hhmm(now));
+  const day: Weekday = pickedDay ?? (isWeekday(paramDay) ? paramDay : (doneToday ? strip[1].day : today) ?? "Mon");
   const classFilter = pickedClass === undefined ? paramClass : pickedClass;
   const classFilterTitle = classFilter ? getClass(classFilter)?.title : undefined;
 

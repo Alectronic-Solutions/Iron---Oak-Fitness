@@ -44,7 +44,7 @@ export default function MembershipPage() {
       <PageHead
         title="Pay by the month, the pack or the day"
         description="No joining fee and no contract. Freeze for up to two months a year, or switch plans whenever life changes."
-        stamp={`$${Math.min(...plans.map((p) => p.priceMonthly))}`}
+        photo={1}
       />
 
       {/* Plans */}

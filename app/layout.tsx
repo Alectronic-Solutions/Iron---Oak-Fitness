@@ -8,6 +8,7 @@ import { SITE_URL, SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION } from "@/lib/site"
 import { DemoChat } from "@/components/DemoChat";
 import { BASE_PATH } from "@/lib/site";
 import DemoNotice from "./DemoNotice";
+import SampleBar, { SAMPLE_BAR_JS } from '@/components/layout/SampleBar';
 
 export const viewport: Viewport = {
   themeColor: "#0e0f11",
@@ -44,7 +45,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SAMPLE_BAR_JS }} />
+      </head>
       <body className="bg-ink text-bone antialiased">
         <a
           href="#main-content"
@@ -52,6 +56,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <SampleBar />
         <MotionProvider>
           <div className="flex min-h-dvh flex-col">
             <Header />

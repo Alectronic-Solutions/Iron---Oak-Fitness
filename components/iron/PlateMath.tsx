@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { BASE_PATH } from "@/lib/site";
 import Barbell, { type PlateWeight } from "./Barbell";
 import css from "./iron.module.css";
 
@@ -36,7 +37,7 @@ export default function PlateMath() {
           </p>
           <div className="mt-8 flex items-center gap-4">
             <button type="button" className={btn} onClick={() => step(-5)} aria-label="-5 pounds">-5</button>
-            <output className="w-40 text-center font-display text-6xl font-bold text-bone">{total}<span className="text-2xl"> lb</span></output>
+            <output className="w-28 text-center font-display text-5xl min-[375px]:w-40 min-[375px]:text-6xl font-bold text-bone">{total}<span className="text-2xl"> lb</span></output>
             <button type="button" className={btn} onClick={() => step(5)} aria-label="+5 pounds">+5</button>
           </div>
           <label className="mt-5 block">
@@ -49,7 +50,7 @@ export default function PlateMath() {
         </div>
         <div className={css.calcView}>
           <div className={css.world}>
-            <div className={css.floor} />
+            <div className={css.floor} style={{ "--floor": `url(${BASE_PATH}/scenes/plates/floor.avif)` } as React.CSSProperties} />
             <Barbell side={side.map((w) => ({ w }))} />
           </div>
         </div>

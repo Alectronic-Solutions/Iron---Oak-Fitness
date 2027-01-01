@@ -44,12 +44,24 @@ const legal = [
 const linkClass =
   "inline-flex min-h-9 items-center text-sm text-bone-muted transition-colors hover:text-bone";
 
+const PHOTOS = [
+  ["Leon Mart", "leonmart"],
+  ["Victor Freitas", "victorfreitas"],
+  ["Jonathan Borba", "jonathanborba"],
+  ["Frank Schrader", "franki-frank"],
+  ["RDNE Stock project", "rdne"],
+  ["Fire Flintq8", "fire-flintq8-1049543416"],
+  ["Ivan S", "ivan-s"],
+  ["FWStudio", "fwstudio-33348"],
+  ["Pixabay", "pixabay"],
+];
+
 export function Footer() {
   return (
     <footer className="border-t border-line bg-charcoal">
       {/* Newsletter band */}
       <div className="border-b border-line">
-        <div className="shell grid gap-6 py-10 md:grid-cols-2 md:items-center md:gap-12">
+        <div className="shell grid grid-cols-1 gap-6 py-10 md:grid-cols-2 md:items-center md:gap-12">
           <div>
             <h2 className="mt-2 text-2xl text-bone sm:text-3xl">
               One training note a month
@@ -149,6 +161,15 @@ export function Footer() {
             <BackToTop />
           </div>
         </div>
+        <p className="shell -mt-24 pb-28 text-sm leading-relaxed text-bone-faint md:mt-0 md:pb-5">
+          Photos from Pexels:{" "}
+          {PHOTOS.map(([name, user], i) => (
+            <span key={user}>
+              {i > 0 && ", "}
+              <a href={`https://www.pexels.com/@${user}/`} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-oak-soft">{name}</a>
+            </span>
+          ))}
+        </p>
       </div>
     </footer>
   );

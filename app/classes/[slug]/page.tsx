@@ -66,7 +66,7 @@ export default async function ClassDetailPage({ params }: Params) {
         }
         title={cls.title}
         description={cls.tagline}
-        stamp={`${cls.durationMin}'`}
+        photo={4}
       >
         <p className="mt-4 text-lg text-bone">
           {cls.category}. {cls.durationMin} minutes, {cls.intensity === "All levels" ? "all levels" : `${cls.intensity.toLowerCase()} effort`}
@@ -167,7 +167,7 @@ export default async function ClassDetailPage({ params }: Params) {
         <div className="shell">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="text-3xl uppercase text-bone sm:text-4xl">You might also like</h2>
-            <ButtonLink href="/classes" variant="ghost" className="-mx-6 sm:mx-0">
+            <ButtonLink href="/classes" variant="ghost" className="-ml-6 sm:ml-0">
               All classes <ArrowRight className="h-4 w-4" />
             </ButtonLink>
           </div>

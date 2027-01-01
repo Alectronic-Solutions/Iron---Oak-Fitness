@@ -19,7 +19,7 @@ export default function SchedulePage() {
       <PageHead
         title="This week on the floor"
         description="Pick a day and tap a class. If it's full, join the waitlist and we'll text you when a spot opens."
-        stamp={String(schedule.length)}
+        photo={5}
       >
         <p className="mt-4 text-lg text-bone">
           {schedule.length} classes, {trainers.length} coaches, never more than {maxClass} people in a room.

@@ -28,7 +28,7 @@ export default function FaqPage() {
         before={<Breadcrumbs items={[{ name: "FAQ", path: "/faq" }]} />}
         title="Ask before you lift"
         description="Money, booking, parking and what to bring. If it isn't here, call us."
-        stamp="?"
+        photo={8}
       />
 
       <div className="shell grid grid-cols-1 gap-10 py-10 sm:py-16 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">

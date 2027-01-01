@@ -22,7 +22,7 @@ export default function ClassesPage() {
         before={<Breadcrumbs items={[{ name: "Classes", path: "/classes" }]} />}
         title="Find your class"
         description="Eight classes in four kinds of training. Every one is coached, kept small, and scaled to where you are."
-        stamp={String(classes.length)}
+        photo={3}
       >
           {/* Jump links */}
           <nav

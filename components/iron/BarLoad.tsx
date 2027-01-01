@@ -1,40 +1,40 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { useScrollVar } from "@/lib/useScrollVar";
+import type { Path } from "@/lib/photo-gl";
 import css from "./iron.module.css";
-import { SceneFrames, type SceneHandle } from "./SceneFrames";
+import { PhotoScene, type PhotoHandle } from "./PhotoScene";
 
-const SHOTS = 36;
 const STAGES = [
-  { from: 0, lb: 45, note: "The empty bar. Everybody’s first day starts here." },
-  { from: 0.2, lb: 135, note: "One big plate a side. A coach watches every rep on the way up to it." },
-  { from: 0.42, lb: 225, note: "Two a side. Forge is the class that works on this." },
-  { from: 0.62, lb: 275, note: "Heaviest plates go on first, tight to the collar." },
-  { from: 0.8, lb: 295, note: "Small plates last. Then you lift it, and then you put it all away." },
+  { from: 0, big: "95 lb", note: "The bar with a 25 on each end. A coach watches every rep on the way up to it." },
+  { from: 0.27, big: "Clips on", note: "Every set, even the light ones." },
+  { from: 0.5, big: "225 lb", note: "Two 45s a side. Forge is the class that works on this." },
+  { from: 0.76, big: "All away", note: "Plates go back on the rack before anybody leaves. Coaches too." },
 ];
 
-/** The home opening: a bar on an oak platform that loads plate by plate as you scroll. */
+// A slow walk in toward the bar.
+const camera: Path = (i, p) => (i === 0 ? { z: 0.35 * p, zoom: 1 + 0.18 * p } : { z: 0.25 * p, zoom: 1.02 + 0.05 * p });
+
+/** The home opening: one training session in four real photographs, from a loaded bar to plates back on the rack. */
 export default function BarLoad() {
   const track = useRef<HTMLDivElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState(0);
-  const frames = useRef<SceneHandle>(null);
+  const photos = useRef<PhotoHandle>(null);
   const onProgress = useCallback((p: number) => {
-    setStage(STAGES.findLastIndex((s) => p >= s.from));
-    frames.current?.to(p * (SHOTS - 1));
+    const i = Math.max(0, STAGES.findLastIndex((s) => p >= s.from));
+    const { from } = STAGES[i];
+    setStage(i);
+    photos.current?.to(i, (p - from) / ((STAGES[i + 1]?.from ?? 1) - from));
   }, []);
   useScrollVar(track, scene, "pinned", onProgress);
-  // Standing still, show the loaded bar.
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) frames.current?.to(SHOTS - 1, true);
-  }, []);
-  const s = STAGES[Math.max(0, stage)];
+  const s = STAGES[stage];
   return (
     <div ref={track} className={css.track}>
       <div ref={scene} className={css.scene}>
-        <SceneFrames handle={frames} dir="bar" count={SHOTS} width={1440} height={900} phone="(max-aspect-ratio: 4/5)" className={css.gym} />
+        <PhotoScene handle={photos} dir="bar" count={4} path={camera} atPhone={[0.5, 0.7]} className={css.gym} />
         <div className="shell relative z-10 grid gap-6 pt-8 sm:pt-12 lg:grid-cols-[1.25fr_1fr] lg:items-end">
           <h1 className="text-[3.4rem] uppercase text-bone min-[400px]:text-6xl sm:text-7xl lg:text-8xl">Strength, grounded.</h1>
           <div>
@@ -48,7 +48,7 @@ export default function BarLoad() {
           </div>
         </div>
         <div className={css.count}>
-          <p className={css.num}>{s.lb} <small>lb</small></p>
+          <p className={css.num}>{s.big}</p>
           <p className={css.note}>{s.note}</p>
         </div>
       </div>
