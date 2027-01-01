@@ -67,7 +67,7 @@ export default function RootLayout({
         <MotionProvider>
           <div className="flex min-h-dvh flex-col">
             <Header />
-            <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+            <main id="main-content" tabIndex={-1} className="flex-1 overflow-x-clip outline-none">
               {children}
             </main>
             <Footer />
