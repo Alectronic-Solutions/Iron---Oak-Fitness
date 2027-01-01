@@ -46,7 +46,7 @@ export default function PrivacyPage() {
         },
         {
           title: "See it, fix it, delete it",
-          body: ["Email hello@ironandoak.example or call (718) 555-0128. We answer within 30 days."],
+          body: ["Email hello@ironandoak.example or call (209) 555-0128. We answer within 30 days."],
         },
       ]}
     />

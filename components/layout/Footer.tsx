@@ -142,8 +142,8 @@ export function Footer() {
 
       <div className="border-t border-line">
         {/* Extra bottom padding on mobile clears the fixed action bar. */}
-        <div className="shell flex flex-col gap-4 pb-28 pt-5 text-sm text-bone-faint md:flex-row md:items-center md:justify-between md:pb-20 min-[1600px]:pb-5">
-          <p>Iron &amp; Oak Fitness, Brooklyn</p>
+        <div className="shell flex flex-col gap-4 pb-28 pt-5 text-sm text-bone-faint md:pb-20 lg:flex-row lg:items-center lg:justify-between min-[1600px]:pb-5">
+          <p>Iron &amp; Oak Fitness, Port Halden</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {legal.map((l) => (
               <Link key={l.href} href={l.href} className="transition-colors hover:text-bone-muted">

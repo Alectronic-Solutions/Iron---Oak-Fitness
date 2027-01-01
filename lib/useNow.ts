@@ -16,9 +16,9 @@ const getSnapshot = () => Math.floor(Date.now() / MINUTE) * MINUTE;
 const getServerSnapshot = () => null;
 
 /** The gym's own clock, so a visitor in another time zone still sees whether the doors are open. */
-const atTheGym = (ts: number) => new Date(new Date(ts).toLocaleString("en-US", { timeZone: "America/New_York" }));
+const atTheGym = (ts: number) => new Date(new Date(ts).toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
 
-/** The current time in Brooklyn (to the minute) on the client, `null` during SSR and
+/** The current time in Port Halden (to the minute) on the client, `null` during SSR and
  *  hydration. The site is statically exported, so anything date-dependent
  *  must render a neutral fallback first. */
 export function useNow(): Date | null {

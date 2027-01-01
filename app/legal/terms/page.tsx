@@ -58,7 +58,7 @@ export default function TermsPage() {
         },
         {
           title: "Questions",
-          body: ["Email hello@ironandoak.example or call (718) 555-0128."],
+          body: ["Email hello@ironandoak.example or call (209) 555-0128."],
         },
       ]}
     />

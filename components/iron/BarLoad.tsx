@@ -39,7 +39,7 @@ export default function BarLoad() {
           <h1 className="text-[3.4rem] uppercase text-bone min-[400px]:text-6xl sm:text-7xl lg:text-8xl">Strength, grounded.</h1>
           <div>
             <p className="max-w-md text-lg leading-relaxed text-bone-muted">
-              Coached barbell, conditioning and mobility classes in Brooklyn. Your first class is free.
+              Coached barbell, conditioning and mobility classes in Port Halden. Your first class is free.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <ButtonLink href="/free-trial" size="lg">Book a free class</ButtonLink>

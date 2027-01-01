@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 export const SITE_NAME = "Iron & Oak Fitness";
 export const SITE_TAGLINE = "Strength, grounded.";
 export const SITE_DESCRIPTION =
-  "A small strength gym in Brooklyn. Group classes, 1-on-1 coaching, and membership built around you.";
+  "A small strength gym in Port Halden. Group classes, 1-on-1 coaching, and membership built around you.";
 
 // Empty on Cloudflare previews, "/Iron---Oak-Fitness" on GitHub Pages (set in next.config.ts).
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -17,12 +17,11 @@ export const SITE_URL = `https://alectronic-solutions.github.io${BASE_PATH}`;
 /* ------------------------------------------------------------------ */
 export const STUDIO = {
   street: "142 Kiln Street",
-  city: "Brooklyn",
-  region: "NY",
-  postalCode: "11201",
+  city: "Port Halden",
+  region: "CA",
   country: "US",
-  phone: "(718) 555-0128",
-  phoneHref: "tel:+17185550128",
+  phone: "(209) 555-0128",
+  phoneHref: "tel:+12095550128",
   email: "hello@ironandoak.example",
 } as const;
 

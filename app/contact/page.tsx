@@ -24,7 +24,7 @@ export default function ContactPage() {
 
         <div className="space-y-5">
           <address className="space-y-1 text-lg not-italic text-bone">
-            <p>{STUDIO.street}, {STUDIO.city}, {STUDIO.region} {STUDIO.postalCode}</p>
+            <p>{STUDIO.street}, {STUDIO.city}, {STUDIO.region}</p>
             <p>
               <a href={STUDIO.phoneHref} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-oak-soft">{STUDIO.phone}</a>
             </p>

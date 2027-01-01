@@ -1,0 +1,13 @@
+/* Softer lines. Rules start warm, like oak, and go dark.
+   Form fields, buttons and table cells keep solid lines so they stay easy to see. */
+@media (forced-colors: none) {
+  :is(main, footer) :is(.border-t, .border-b, .border-y):not(input, select, textarea, button, label, th, td, tr, [role="tab"], [role="radio"], [class*="rounded"], .border) { border-image: linear-gradient(to right, #b98a5a88, color-mix(in srgb, currentColor 13%, transparent) 35%, transparent) 1; }
+  :is(main, footer) :is(.border-t-2, .border-b-2, .border-y-2, .border-t-4, .border-b-4):not(input, select, textarea, button, label, th, td, tr, [role="tab"], [role="radio"], [class*="rounded"], .border) { border-image: linear-gradient(to right, #c89a66, #c89a6633 60%, transparent) 1; }
+  :is(main, footer) :is(.divide-y > * + *):not(input, select, textarea, button, label, th, td, tr, [role="tab"], [role="radio"], [class*="rounded"], .border) { border-image: linear-gradient(to right, #b98a5a88, color-mix(in srgb, currentColor 13%, transparent) 35%, transparent) 1; }
+  footer:is(.border-t, .border-t-2) { border-image: linear-gradient(to right, #c89a66, #c89a6633 60%, transparent) 1; }
+  :is(main, footer) :is(.border-l, .border-r):not(.border-t, .border-b, .border-y):not(input, select, textarea, button, label, th, td, tr, [role="tab"], [role="radio"], [class*="rounded"], .border) { border-image: linear-gradient(to bottom, transparent, color-mix(in srgb, currentColor 21%, transparent) 20%, color-mix(in srgb, currentColor 21%, transparent) 80%, transparent) 1; }
+  main .border:not(input, select, textarea, button, a, label, span, th, td, [role], [class*="border-t-"]) { border-color: color-mix(in srgb, currentColor 11%, transparent); }
+  main :is(tr, th, td) { border-color: color-mix(in srgb, currentColor 23%, transparent); }
+  /* On the tan band the oak color would vanish, so the rules go dark there. */
+  main .bg-oak-soft :is(.border-t, .border-b, .border-t-2, .border-b-2):not(input, select, textarea, button, label, th, td, tr, [role="tab"], [role="radio"], [class*="rounded"], .border) { border-image: linear-gradient(to right, color-mix(in srgb, currentColor 75%, transparent), color-mix(in srgb, currentColor 30%, transparent) 55%, transparent) 1; }
+}

@@ -31,7 +31,7 @@ export default function AccessibilityPage() {
         },
         {
           title: "Tell us",
-          body: ["If something on this site gets in your way, email hello@ironandoak.example or call (718) 555-0128. Tell us the page and what you were trying to do, and we will give you the same information another way while we fix it."],
+          body: ["If something on this site gets in your way, email hello@ironandoak.example or call (209) 555-0128. Tell us the page and what you were trying to do, and we will give you the same information another way while we fix it."],
         },
       ]}
     />

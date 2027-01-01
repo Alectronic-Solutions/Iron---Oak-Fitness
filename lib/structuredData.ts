@@ -33,7 +33,6 @@ export function localBusinessSchema() {
       streetAddress: STUDIO.street,
       addressLocality: STUDIO.city,
       addressRegion: STUDIO.region,
-      postalCode: STUDIO.postalCode,
       addressCountry: STUDIO.country,
     },
     openingHoursSpecification: HOURS.map((h) => ({
