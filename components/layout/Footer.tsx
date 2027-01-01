@@ -39,6 +39,7 @@ const legal = [
   { href: "/legal/privacy", label: "Privacy" },
   { href: "/legal/terms", label: "Terms" },
   { href: "/legal/cookies", label: "Cookies" },
+  { href: "/legal/accessibility", label: "Accessibility" },
 ];
 
 const linkClass =

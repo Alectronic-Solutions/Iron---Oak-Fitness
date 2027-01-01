@@ -24,7 +24,7 @@ export function localBusinessSchema() {
     description:
       "A small strength gym offering group classes, 1-on-1 personal training, and flexible membership.",
     url: SITE_URL,
-    image: `${SITE_URL}/opengraph-image`,
+    image: `${SITE_URL}/og.jpg`,
     telephone: STUDIO.phone,
     email: STUDIO.email,
     priceRange: "$$",

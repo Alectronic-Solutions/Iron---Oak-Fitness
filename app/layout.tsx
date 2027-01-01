@@ -15,6 +15,9 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+// The picture a shared link shows.
+const OG_IMAGE = { url: "/og.jpg", width: 1200, height: 630, alt: "A loaded barbell on a wood floor, with the words Strength, grounded" };
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -23,6 +26,7 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   openGraph: {
+    images: [OG_IMAGE],
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -31,6 +35,7 @@ export const metadata: Metadata = {
       "A small strength gym. Group classes, 1-on-1 personal training, and flexible membership. Book in seconds.",
   },
   twitter: {
+    images: [OG_IMAGE.url],
     card: "summary_large_image",
     title: `${SITE_NAME}: ${SITE_TAGLINE}`,
     description:
