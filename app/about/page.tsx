@@ -20,10 +20,10 @@ const amenities = [
 ];
 
 const values = [
-  { title: "Somebody is always watching your form", body: "Every session is led, not just supervised. You leave knowing your next step." },
-  { title: "We train for the next forty years", body: "Not the next four weeks. Progress you can keep is the only kind that counts." },
+  { title: "Somebody is always watching your form", body: "A coach runs every session, and tells you what to work on before you go." },
+  { title: "We train for the next forty years", body: "We add weight slowly, and we would sooner you skip a set than hurt your back." },
   { title: "Nervous is fine", body: "First-timer or competitor, you get the same coach and the same platform." },
-  { title: "No fads and no shame", body: "Honest programs, hard work, and no contract holding you here." },
+  { title: "Leave whenever you like", body: "There is no contract. Tell us before the first and you are not billed again." },
 ];
 
 export default function AboutPage() {
@@ -31,7 +31,7 @@ export default function AboutPage() {
     <div>
       <PageHead
         title="It started in a garage"
-        description="A handful of barbells and one stubborn belief: great coaching changes everything. We opened on Kiln Street in 2019, and that belief still runs the room."
+        description="Three barbells, a borrowed rack and six neighbors at 6 in the morning. We moved to Kiln Street in 2019, and the 6 am class still fills first."
         photo={7}
       />
 
@@ -40,7 +40,7 @@ export default function AboutPage() {
           <div>
             <h2 className="text-5xl uppercase">Iron is the work</h2>
             <p className="mt-4 text-lg leading-relaxed">
-              Heavy barbells, honest effort and numbers written down every week. Strength is what everything else is built
+              Heavy barbells, and numbers written down every week. Strength is what everything else is built
               on, so nobody skips it.
             </p>
           </div>

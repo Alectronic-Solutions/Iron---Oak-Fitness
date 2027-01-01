@@ -57,11 +57,11 @@ export default function ClassesPage() {
             <div className="shell py-14 sm:py-20">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div className="max-w-xl">
-                  <h2 className="mt-2 text-3xl uppercase text-bone sm:text-4xl">{cat}</h2>
+                  <h2 className="text-3xl uppercase text-bone sm:text-4xl">{cat}</h2>
                   <p className="mt-2 text-lg text-bone-muted">{CATEGORY_STYLE[cat].blurb} {sessions} sessions a week.</p>
                 </div>
               </div>
-              <div className="mt-8 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              <div className={`mt-8 grid gap-x-10 gap-y-10 sm:grid-cols-2 ${list.length % 3 === 0 ? "lg:grid-cols-3" : ""}`}>
                 {list.map((c) => (
                   <ClassCard key={c.slug} fitnessClass={c} />
                 ))}
@@ -81,7 +81,7 @@ export default function ClassesPage() {
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <ButtonLink href="/free-trial" size="lg" className="w-full sm:w-auto">
-              Claim your free class
+              Book a free class
             </ButtonLink>
             <ButtonLink href="/schedule" variant="secondary" size="lg" className="w-full sm:w-auto">
               View schedule <ArrowRight className="h-4 w-4" />

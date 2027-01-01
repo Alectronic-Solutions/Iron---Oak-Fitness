@@ -91,7 +91,7 @@ export const NAV: NavGroup[] = [
     feature: {
       title: "Try any class on us.",
       href: "/free-trial",
-      cta: "Claim your class",
+      cta: "Book a free class",
     },
   },
   {
