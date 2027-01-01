@@ -1,7 +1,7 @@
 import { PageHead } from "@/components/iron/PageHead";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { pageMetadata } from "@/lib/site";
+import { BASE_PATH, pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "About and Facility",
@@ -53,6 +53,11 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <div className="relative h-[50svh] overflow-hidden sm:h-[75svh]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${BASE_PATH}/photos/bar/3.avif`} alt="Racks of black weight plates against a gray brick wall" width={1920} height={1200} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+      </div>
 
       <section id="facility" className="shell py-16 sm:py-24">
         <SectionHeading title="6,000 square feet, built to train in" />

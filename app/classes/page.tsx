@@ -2,6 +2,7 @@ import { PageHead } from "@/components/iron/PageHead";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ButtonLink } from "@/components/ui/Button";
+import { ClassFinder } from "@/components/schedule/ClassFinder";
 import { ClassCard } from "@/components/schedule/ClassCard";
 import { classes } from "@/lib/data/classes";
 import { getSlotsForClass } from "@/lib/data/schedule";
@@ -40,6 +41,8 @@ export default function ClassesPage() {
             ))}
           </nav>
       </PageHead>
+
+      <ClassFinder />
 
       {CATEGORIES.map((cat, idx) => {
         const list = classes.filter((c) => c.category === cat);
