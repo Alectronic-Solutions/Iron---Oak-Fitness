@@ -53,8 +53,8 @@ export default async function TrainerProfilePage({ params }: Params) {
       />
       <div className="shell grid grid-cols-1 gap-10 py-10 sm:py-14 md:grid-cols-[minmax(0,1fr)_300px] lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
         <div>
-          <div className="grid gap-6 sm:grid-cols-[15rem_1fr] sm:items-end sm:gap-10">
-            <CoachPhoto trainer={trainer} sizes="(min-width: 640px) 15rem, 100vw" className="max-w-xs" />
+          <div className="grid gap-6 sm:grid-cols-[minmax(0,22rem)_1fr] sm:items-end sm:gap-10">
+            <CoachPhoto trainer={trainer} sizes="(min-width: 640px) 22rem, 100vw" className="max-w-sm" />
             <p className="max-w-2xl text-lg leading-relaxed text-bone-muted">{trainer.bio}</p>
           </div>
             <div className="mt-10">
