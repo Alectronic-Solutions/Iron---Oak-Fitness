@@ -226,7 +226,7 @@ export function ScheduleCalendar() {
               type="button"
               role="tab"
               aria-selected={active}
-              aria-label={`${WEEKDAY_LABELS[d]}, ${count} ${count === 1 ? "class" : "classes"}`}
+              aria-label={`${isToday ? "Today" : d} ${date ? date.getDate() : d.slice(0, 1)} ${count} ${count === 1 ? "class" : "classes"}, ${WEEKDAY_LABELS[d]}`}
               onClick={() => {
                 setPickedDay(d);
                 setActiveId(null);
