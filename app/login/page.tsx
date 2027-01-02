@@ -13,12 +13,11 @@ export const metadata = {
 
 export default function LoginPage() {
   return (
-    <div className="hero-bg">
+    <div className="bg-ink">
       <div className="shell grid min-h-[70vh] place-items-center py-12 sm:py-20">
         <div className="w-full max-w-md">
           <div className="mb-8 text-center">
-            <p className="eyebrow">Member portal</p>
-            <h1 className="mt-3 text-4xl uppercase leading-none text-bone sm:text-5xl">
+            <h1 className="text-4xl uppercase leading-none text-bone sm:text-5xl">
               Welcome back
             </h1>
             <p className="mt-3 text-bone-muted">Bookings, billing and your training, in one place.</p>

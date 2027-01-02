@@ -16,7 +16,7 @@ export const faqGroups: FaqGroup[] = [
     faqs: [
       {
         q: "Is there a joining fee?",
-        a: "Never. You pay for your membership and nothing else - no sign-up fees, no hidden extras.",
+        a: "Never. You pay for your membership and nothing else, no sign-up fees, no hidden extras.",
       },
       {
         q: "Can I cancel anytime?",
@@ -24,7 +24,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Can I freeze my membership?",
-        a: "Absolutely - you can freeze for up to two months each year if travel, injury or life gets in the way. Your rate is locked while frozen.",
+        a: "Absolutely, you can freeze for up to two months each year if travel, injury or life gets in the way. Your rate is locked while frozen.",
       },
       {
         q: "How does annual billing work?",
@@ -42,7 +42,7 @@ export const faqGroups: FaqGroup[] = [
     faqs: [
       {
         q: "What does the free first class include?",
-        a: "Any group class on the timetable, on us. Book it, show up 10 minutes early for a quick tour, and train - no card required.",
+        a: "Any group class on the timetable, on us. Book it, show up 10 minutes early for a quick tour, and train, no card required.",
       },
       {
         q: "How far ahead can I book?",
@@ -50,7 +50,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "What happens if a class is full?",
-        a: "Join the waitlist. If a spot opens, you're automatically moved in and we'll text you - up to 2 hours before class.",
+        a: "Join the waitlist. If a spot opens, you're automatically moved in and we'll text you, up to 2 hours before class.",
       },
       {
         q: "What's the cancellation policy?",
@@ -58,7 +58,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Do class packs expire?",
-        a: "Packs are valid for the window shown on each pack (30–120 days), giving you flexibility without locking you in.",
+        a: "Packs are valid for the window shown on each pack (30 to 120 days), giving you flexibility without locking you in.",
       },
     ],
   },
@@ -90,7 +90,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Do you have showers and lockers?",
-        a: "Yes - private showers, day lockers (bring a lock or borrow one), towels, and premium toiletries in both changing rooms.",
+        a: "Yes, private showers, day lockers (bring a lock or borrow one), towels, and soap and shampoo in both changing rooms.",
       },
       {
         q: "Can I bring a guest?",

@@ -54,3 +54,8 @@ export function displayPrice(monthly: number, annual: boolean): number {
 
 /** Deliberately loose: catches typos without rejecting valid addresses. */
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Ref for a confirmation heading: moves focus to it, and so scrolls to it, when it appears. */
+export function focusOnMount(el: HTMLElement | null) {
+  el?.focus();
+}

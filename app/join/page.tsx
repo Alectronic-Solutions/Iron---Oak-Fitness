@@ -17,13 +17,12 @@ export default function JoinPage() {
     <div className="grain">
       <div className="shell py-10 sm:py-14">
         <div className="mb-8 max-w-2xl">
-          <p className="eyebrow">Membership</p>
-          <h1 className="mt-3 text-4xl uppercase leading-none text-bone sm:text-5xl">
+          <h1 className="text-4xl uppercase leading-none text-bone sm:text-5xl">
             Join Iron &amp; Oak
           </h1>
           <p className="mt-3 flex items-center gap-2 text-sm text-bone-muted">
             <ShieldCheck className="h-4 w-4 text-oak" />
-            No joining fee · no contract · cancel anytime
+            No joining fee, no contract, cancel anytime
           </p>
         </div>
         <JoinFlow />

@@ -6,10 +6,10 @@ import type { Metadata } from "next";
 export const SITE_NAME = "Iron & Oak Fitness";
 export const SITE_TAGLINE = "Strength, grounded.";
 export const SITE_DESCRIPTION =
-  "A premium boutique gym. Group classes, 1-on-1 coaching, and membership built around you. Mobile-first scheduling and membership demo.";
+  "A small strength gym in Port Halden. Group classes, 1-on-1 coaching, and membership built around you.";
 
-const isProd = process.env.NODE_ENV === "production";
-export const BASE_PATH = isProd ? "/Iron---Oak-Fitness" : "";
+// Empty on Cloudflare previews, "/Iron---Oak-Fitness" on GitHub Pages (set in next.config.ts).
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const SITE_URL = `https://alectronic-solutions.github.io${BASE_PATH}`;
 
 /* ------------------------------------------------------------------ */
@@ -17,19 +17,15 @@ export const SITE_URL = `https://alectronic-solutions.github.io${BASE_PATH}`;
 /* ------------------------------------------------------------------ */
 export const STUDIO = {
   street: "142 Kiln Street",
-  district: "Eastside",
-  city: "Brooklyn",
-  region: "NY",
-  postalCode: "11201",
+  city: "Port Halden",
+  region: "CA",
   country: "US",
-  phone: "(555) 010-2284",
-  phoneHref: "tel:+15550102284",
-  email: "hello@ironandoak.fit",
-  /** Placeholder coordinates for the map embed. */
-  geo: { lat: 40.71, lng: -74.0 },
+  phone: "(209) 555-0128",
+  phoneHref: "tel:+12095550128",
+  email: "hello@ironandoak.example",
 } as const;
 
-export const STUDIO_ADDRESS = `${STUDIO.street}, ${STUDIO.district}`;
+export const STUDIO_ADDRESS = `${STUDIO.street}, ${STUDIO.city}`;
 
 export interface HoursRow {
   label: string;
@@ -43,7 +39,7 @@ export interface HoursRow {
 
 export const HOURS: HoursRow[] = [
   {
-    label: "Mon – Fri",
+    label: "Mon to Fri",
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     dayIndexes: [1, 2, 3, 4, 5],
     open: "05:00",
@@ -62,14 +58,8 @@ export function formatTime12(time: string): string {
 }
 
 export function hoursRange(row: HoursRow): string {
-  return `${formatTime12(row.open)} – ${formatTime12(row.close)}`;
+  return `${formatTime12(row.open)} to ${formatTime12(row.close)}`;
 }
-
-export const SOCIAL = [
-  { id: "instagram", label: "Instagram", href: "https://instagram.com" },
-  { id: "x", label: "X / Twitter", href: "https://x.com" },
-  { id: "youtube", label: "YouTube", href: "https://youtube.com" },
-] as const;
 
 /* ------------------------------------------------------------------ */
 /*  Navigation                                                         */
@@ -86,7 +76,7 @@ export interface NavGroup {
   href: string;
   items: NavItem[];
   /** Optional promo tile shown in the desktop dropdown. */
-  feature?: { eyebrow: string; title: string; href: string; cta: string };
+  feature?: { title: string; href: string; cta: string };
 }
 
 export const NAV: NavGroup[] = [
@@ -94,15 +84,14 @@ export const NAV: NavGroup[] = [
     label: "Classes",
     href: "/schedule",
     items: [
-      { href: "/schedule", label: "Class schedule", description: "Book this week's sessions in seconds." },
+      { href: "/schedule", label: "Class schedule", description: "This week, hour by hour." },
       { href: "/classes", label: "All classes", description: "Strength, conditioning, mobility and endurance." },
       { href: "/classes/iron-foundations", label: "New here? Start with Foundations", description: "Our barbell on-ramp for every level." },
     ],
     feature: {
-      eyebrow: "First class free",
       title: "Try any class on us.",
       href: "/free-trial",
-      cta: "Claim your class",
+      cta: "Book a free class",
     },
   },
   {
@@ -110,12 +99,11 @@ export const NAV: NavGroup[] = [
     href: "/training",
     items: [
       { href: "/training", label: "Personal training", description: "1-on-1 coaching built around your goals." },
-      { href: "/trainers", label: "Meet the coaches", description: "Certified specialists in every discipline." },
+      { href: "/trainers", label: "Meet the coaches", description: "Five people, five specialties." },
       { href: "/training#book", label: "Book a session", description: "Pick a coach and a time that works." },
     ],
     feature: {
-      eyebrow: "Free consult",
-      title: "20 minutes with a coach, no strings.",
+      title: "20 minutes with a coach, free.",
       href: "/free-trial?goal=pt",
       cta: "Book a consult",
     },
@@ -130,7 +118,6 @@ export const NAV: NavGroup[] = [
       { href: "/faq", label: "FAQ", description: "Freezes, guests, cancellations and more." },
     ],
     feature: {
-      eyebrow: "Most popular",
       title: "Unlimited classes from $129/mo.",
       href: "/join?plan=unlimited",
       cta: "Join Unlimited",
@@ -169,14 +156,16 @@ export function pageMetadata({
     alternates: { canonical: path },
     openGraph: {
       type: "website",
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${SITE_NAME}, a strength gym` }],
       siteName: SITE_NAME,
       url: path,
-      title: `${title} · ${SITE_NAME}`,
+      title: `${title} | ${SITE_NAME}`,
       description,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} · ${SITE_NAME}`,
+      images: ["/og.jpg"],
+      title: `${title} | ${SITE_NAME}`,
       description,
     },
   };

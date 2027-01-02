@@ -15,8 +15,8 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ButtonLink } from "@/components/ui/Button";
-import { SocialLinks } from "@/components/layout/SocialLinks";
 import { Wordmark } from "@/components/layout/Wordmark";
+import { useInertBehind } from "@/components/layout/useInertBehind";
 import { NAV, STUDIO, STUDIO_ADDRESS, type NavGroup } from "@/lib/site";
 import { openStatus, useNow } from "@/lib/useNow";
 import { cn } from "@/lib/utils";
@@ -68,7 +68,7 @@ function OpenStatus({ className }: { className?: string }) {
 /* ------------------------------------------------------------------ */
 function TopBar() {
   return (
-    <div className="hidden border-b border-line bg-charcoal text-xs text-bone-muted md:block">
+    <div role="region" aria-label="Hours and contact" className="hidden border-b border-line bg-charcoal text-sm text-bone-muted md:block">
       <div className="shell flex h-9 items-center justify-between gap-6">
         <div className="flex items-center gap-6">
           <OpenStatus />
@@ -89,7 +89,7 @@ function TopBar() {
             {STUDIO.phone}
           </a>
           <Link href="/free-trial" className="text-oak-soft transition-colors hover:text-bone">
-            First class free →
+            First class free
           </Link>
           <Link
             href="/login"
@@ -174,7 +174,7 @@ function DesktopMenu({
           lastPointer.current = "";
         }}
         className={cn(
-          "relative flex h-16 cursor-pointer items-center gap-1.5 font-display text-sm uppercase tracking-wider transition-colors",
+          "relative flex h-16 cursor-pointer items-center gap-1.5 font-display text-sm transition-colors",
           active || open ? "text-bone" : "text-bone-muted hover:text-bone",
         )}
       >
@@ -200,7 +200,7 @@ function DesktopMenu({
           >
             <div
               className={cn(
-                "grid gap-2 overflow-hidden rounded-2xl border border-line bg-charcoal p-2 shadow-2xl shadow-black/50",
+                "grid gap-2 overflow-hidden rounded-md border border-line bg-charcoal p-2 shadow-2xl shadow-black/50",
                 group.feature ? "w-[38rem] grid-cols-[1fr_15rem]" : "w-80",
               )}
             >
@@ -210,14 +210,13 @@ function DesktopMenu({
                     <Link
                       href={item.href}
                       onClick={onClose}
-                      className="group/item block rounded-xl px-4 py-3 transition-colors hover:bg-charcoal-2 focus-visible:bg-charcoal-2"
+                      className="group/item block rounded-md px-4 py-3 transition-colors hover:bg-charcoal-2 focus-visible:bg-charcoal-2"
                     >
-                      <span className="flex items-center gap-2 font-display text-sm uppercase tracking-wider text-bone">
+                      <span className="flex items-center gap-2 font-display text-sm text-bone">
                         {item.label}
-                        <ArrowRight className="h-3.5 w-3.5 -translate-x-1 text-oak-soft opacity-0 transition-all group-hover/item:translate-x-0 group-hover/item:opacity-100" />
                       </span>
                       {item.description && (
-                        <span className="mt-0.5 block text-xs leading-relaxed text-bone-faint">
+                        <span className="mt-0.5 block text-sm leading-relaxed text-bone-faint">
                           {item.description}
                         </span>
                       )}
@@ -229,15 +228,13 @@ function DesktopMenu({
                 <Link
                   href={group.feature.href}
                   onClick={onClose}
-                  className="hero-bg group/feat flex flex-col justify-end rounded-xl border border-oak/25 p-5 transition-colors hover:border-oak/60"
+                  className="bg-charcoal-2 group/feat flex flex-col justify-end rounded-md border border-oak/25 p-5 transition-colors hover:border-oak/60"
                 >
-                  <span className="eyebrow">{group.feature.eyebrow}</span>
-                  <span className="mt-2 font-display text-2xl uppercase leading-none text-bone">
+                  <span className="mt-2 font-display text-2xl leading-none text-bone">
                     {group.feature.title}
                   </span>
-                  <span className="mt-4 inline-flex items-center gap-2 font-display text-xs uppercase tracking-[0.12em] text-bronze">
+                  <span className="mt-4 inline-flex items-center gap-2 font-display text-sm text-bronze">
                     {group.feature.cta}
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/feat:translate-x-1" />
                   </span>
                 </Link>
               )}
@@ -283,7 +280,7 @@ function MobileDrawer({
                 aria-controls={panelId}
                 onClick={() => setExpanded(isOpen ? null : group.label)}
                 className={cn(
-                  "flex min-h-16 w-full cursor-pointer items-center justify-between gap-4 text-left font-display text-2xl uppercase tracking-wide transition-colors",
+                  "flex min-h-16 w-full cursor-pointer items-center justify-between gap-4 text-left font-display text-2xl transition-colors",
                   isGroupActive(group, pathname) ? "text-oak-soft" : "text-bone",
                 )}
               >
@@ -317,7 +314,7 @@ function MobileDrawer({
                           <span>
                             <span className="block text-base">{item.label}</span>
                             {item.description && (
-                              <span className="block text-xs text-bone-faint">
+                              <span className="block text-sm text-bone-faint">
                                 {item.description}
                               </span>
                             )}
@@ -353,14 +350,14 @@ function MobileDrawer({
         <Link
           href="/login"
           onClick={onClose}
-          className="flex min-h-12 items-center gap-3 rounded-xl border border-line bg-charcoal px-4 text-bone transition-colors hover:border-oak/50"
+          className="flex min-h-12 items-center gap-3 rounded-md border border-line bg-charcoal px-4 text-bone transition-colors hover:border-oak/50"
         >
           <UserRound className="h-5 w-5 text-oak-soft" />
-          <span className="flex-1 font-display uppercase tracking-wider">Member login</span>
+          <span className="flex-1 font-display ">Member login</span>
           <ArrowRight className="h-4 w-4 text-bone-faint" />
         </Link>
 
-        <div className="space-y-3 rounded-2xl border border-line bg-charcoal p-4 text-sm text-bone-muted">
+        <div className="space-y-3 rounded-md border border-line bg-charcoal p-4 text-sm text-bone-muted">
           <OpenStatus />
           <Link href="/contact" onClick={onClose} className="flex items-center gap-2 hover:text-bone">
             <MapPin className="h-4 w-4 text-oak" />
@@ -371,8 +368,6 @@ function MobileDrawer({
             {STUDIO.phone}
           </a>
         </div>
-
-        <SocialLinks />
       </motion.div>
     </div>
   );
@@ -416,6 +411,8 @@ export function Header() {
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [openMenu]);
+
+  useInertBehind(mobileOpen, () => [toggleRef.current?.closest("header")]);
 
   // Mobile drawer: scroll lock, focus trap, Escape, and auto-close on resize.
   useEffect(() => {
@@ -540,9 +537,6 @@ export function Header() {
             <motion.div
               ref={drawerRef}
               id="mobile-menu"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Site menu"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

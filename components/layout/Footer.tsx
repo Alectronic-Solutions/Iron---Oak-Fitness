@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { BackToTop } from "./BackToTop";
 import { NewsletterForm } from "./NewsletterForm";
-import { SocialLinks } from "./SocialLinks";
 import { Wordmark } from "./Wordmark";
 import { HOURS, STUDIO, STUDIO_ADDRESS, hoursRange } from "@/lib/site";
 
@@ -40,21 +39,37 @@ const legal = [
   { href: "/legal/privacy", label: "Privacy" },
   { href: "/legal/terms", label: "Terms" },
   { href: "/legal/cookies", label: "Cookies" },
+  { href: "/legal/accessibility", label: "Accessibility" },
 ];
 
 const linkClass =
   "inline-flex min-h-9 items-center text-sm text-bone-muted transition-colors hover:text-bone";
+
+const PHOTOS = [
+  ["Leon Mart", "leonmart"],
+  ["Victor Freitas", "victorfreitas"],
+  ["Jonathan Borba", "jonathanborba"],
+  ["Frank Schrader", "franki-frank"],
+  ["RDNE Stock project", "rdne"],
+  ["Fire Flintq8", "fire-flintq8-1049543416"],
+  ["Ivan S", "ivan-s"],
+  ["FWStudio", "fwstudio-33348"],
+  ["Pixabay", "pixabay"],
+  ["Felix", "felix-57767809"],
+  ["Yan Krukau", "yankrukov"],
+  ["Miguel González", "mikegles"],
+  ["Mikhail Nilov", "mikhail-nilov"],
+];
 
 export function Footer() {
   return (
     <footer className="border-t border-line bg-charcoal">
       {/* Newsletter band */}
       <div className="border-b border-line">
-        <div className="shell grid gap-6 py-10 md:grid-cols-2 md:items-center md:gap-12">
+        <div className="shell grid grid-cols-1 gap-6 py-10 md:grid-cols-2 md:items-center md:gap-12">
           <div>
-            <p className="eyebrow">The Iron &amp; Oak letter</p>
-            <h2 className="mt-2 text-2xl uppercase text-bone sm:text-3xl">
-              Training notes, once a month.
+            <h2 className="mt-2 text-2xl text-bone sm:text-3xl">
+              One training note a month
             </h2>
             <p className="mt-2 text-sm text-bone-muted">
               Programming tips, new classes and member events. No spam, ever.
@@ -69,10 +84,8 @@ export function Footer() {
         <div className="col-span-2 sm:col-span-3 lg:col-span-1">
           <Wordmark />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-bone-muted">
-            A boutique strength &amp; conditioning gym. Built on iron, grounded
-            in oak, strength that lasts.
+            A small strength and conditioning gym. Built on iron, grounded in oak.
           </p>
-          <SocialLinks className="mt-5" />
         </div>
 
         {columns.map((col) => (
@@ -129,14 +142,17 @@ export function Footer() {
 
       <div className="border-t border-line">
         {/* Extra bottom padding on mobile clears the fixed action bar. */}
-        <div className="shell flex flex-col gap-4 pb-28 pt-5 text-xs text-bone-faint md:flex-row md:items-center md:justify-between md:pb-5">
-          <p>© {new Date().getFullYear()} Iron &amp; Oak Fitness. All rights reserved.</p>
+        <div className="shell flex flex-col gap-4 pb-5 pt-5 text-sm text-bone-faint lg:flex-row lg:items-center lg:justify-between">
+          <p>Iron &amp; Oak Fitness, Port Halden</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {legal.map((l) => (
               <Link key={l.href} href={l.href} className="transition-colors hover:text-bone-muted">
                 {l.label}
               </Link>
             ))}
+            <button type="button" data-ask className="transition-colors hover:text-bone-muted">
+              Ask a question
+            </button>
           </div>
           <div className="flex items-center justify-between gap-6 sm:justify-start">
             <span>
@@ -153,6 +169,15 @@ export function Footer() {
             <BackToTop />
           </div>
         </div>
+        <p className="shell pb-8 text-sm leading-relaxed text-bone-faint">
+          Photos from Pexels:{" "}
+          {PHOTOS.map(([name, user], i) => (
+            <span key={user}>
+              {i > 0 && ", "}
+              <a href={`https://www.pexels.com/@${user}/`} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-oak-soft">{name}</a>
+            </span>
+          ))}
+        </p>
       </div>
     </footer>
   );

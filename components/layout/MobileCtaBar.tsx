@@ -15,7 +15,7 @@ export function MobileCtaBar() {
   const onSchedule = pathname === "/schedule";
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink/95 backdrop-blur-md md:hidden">
+    <div role="region" aria-label="Quick contact" data-action-bar className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink/95 backdrop-blur-md md:hidden">
       <div className="shell flex gap-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
         <ButtonLink
           href={onSchedule ? "/free-trial" : "/schedule"}

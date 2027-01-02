@@ -4,7 +4,7 @@ export const classes: FitnessClass[] = [
   {
     slug: "iron-foundations",
     title: "Iron Foundations",
-    tagline: "Barbell fundamentals, done right.",
+    tagline: "Learn the squat, press and deadlift.",
     description:
       "The on-ramp to everything we do. Learn the squat, hinge, press and pull with a coach watching every rep. Leave knowing how to train safely and load with confidence.",
     category: "Strength",
@@ -17,7 +17,7 @@ export const classes: FitnessClass[] = [
   {
     slug: "forge",
     title: "Forge",
-    tagline: "Heavy, structured strength.",
+    tagline: "Heavy barbell work in small groups.",
     description:
       "Progressive barbell strength built across the week. Squat, bench, deadlift and accessories, programmed to add weight to the bar month over month.",
     category: "Strength",
@@ -30,7 +30,7 @@ export const classes: FitnessClass[] = [
   {
     slug: "ember-hiit",
     title: "Ember HIIT",
-    tagline: "Short, sharp, relentless.",
+    tagline: "Hard intervals with short rests.",
     description:
       "Forty-five minutes of intervals that climb and burn. Bikes, sleds and bodyweight stations stacked to spike your heart rate and keep it there.",
     category: "Conditioning",
@@ -43,7 +43,7 @@ export const classes: FitnessClass[] = [
   {
     slug: "summit",
     title: "Summit",
-    tagline: "Build the engine that lasts.",
+    tagline: "Long, steady work for your heart and lungs.",
     description:
       "Aerobic capacity work for runners, riders and anyone chasing endurance. Steady efforts and tempo intervals that grow your base without grinding you down.",
     category: "Endurance",
@@ -56,7 +56,7 @@ export const classes: FitnessClass[] = [
   {
     slug: "kettle-forge",
     title: "Kettle Forge",
-    tagline: "Strength and grace, one bell at a time.",
+    tagline: "Swings, cleans and get-ups with a kettlebell.",
     description:
       "Full-body kettlebell flows that build grip, posture and work capacity. Equal parts strength and skill, scalable to any level.",
     category: "Conditioning",
@@ -69,7 +69,7 @@ export const classes: FitnessClass[] = [
   {
     slug: "grit",
     title: "Grit",
-    tagline: "Performance for athletes.",
+    tagline: "Sprints, jumps and sleds for people who play a sport.",
     description:
       "Explosive strength, sprint mechanics and power output for athletes who compete. Demanding, technical, and built to transfer to your sport.",
     category: "Conditioning",
@@ -77,12 +77,12 @@ export const classes: FitnessClass[] = [
     durationMin: 45,
     coachId: "darius",
     focus: ["Power", "Speed", "Athleticism"],
-    whatToBring: ["Trainers", "Water", "Game face"],
+    whatToBring: ["Running shoes", "Water", "Game face"],
   },
   {
     slug: "oak-flow",
     title: "Oak Flow",
-    tagline: "Move freely. Train longer.",
+    tagline: "Slow stretching and balance work.",
     description:
       "A grounded mobility and yoga-inspired flow to open the hips, shoulders and spine. The work that keeps you training pain-free for decades.",
     category: "Mobility",
@@ -95,7 +95,7 @@ export const classes: FitnessClass[] = [
   {
     slug: "restore",
     title: "Restore",
-    tagline: "Recover like it matters.",
+    tagline: "Breathing, foam rolling and long holds.",
     description:
       "Soft-tissue work, breathing and guided stretching to flush a hard week of training. The session that makes everything else possible.",
     category: "Mobility",

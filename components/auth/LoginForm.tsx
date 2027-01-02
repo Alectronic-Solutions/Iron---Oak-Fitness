@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/Card";
 import { cn, EMAIL_RE } from "@/lib/utils";
 
 const fieldClass =
-  "h-12 w-full rounded-lg border border-line bg-ink/40 px-4 text-base text-bone placeholder:text-bone-faint focus:border-oak focus:outline-none sm:text-sm";
+  "h-12 w-full rounded-lg border border-field bg-ink/40 px-4 text-base text-bone placeholder:text-bone-faint focus:border-oak focus:outline-none";
 
 /** Simulated sign-in: validates locally, then opens the demo portal. */
 export function LoginForm() {
@@ -38,7 +38,7 @@ export function LoginForm() {
         className="space-y-4"
       >
         <div>
-          <label htmlFor="login-email" className="mb-1.5 block text-xs uppercase tracking-wider text-bone-faint">
+          <label htmlFor="login-email" className="mb-1.5 block text-sm text-bone-faint">
             Email
           </label>
           <input
@@ -53,10 +53,10 @@ export function LoginForm() {
         </div>
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="login-password" className="block text-xs uppercase tracking-wider text-bone-faint">
+            <label htmlFor="login-password" className="block text-sm text-bone-faint">
               Password
             </label>
-            <Link href="/contact" className="text-xs text-oak-soft hover:text-bone">
+            <Link href="/contact" className="text-sm text-oak-soft hover:text-bone">
               Forgot password?
             </Link>
           </div>
@@ -87,8 +87,8 @@ export function LoginForm() {
         <Button type="submit" size="lg" className="w-full" disabled={pending}>
           {pending ? "Signing in…" : "Sign in"}
         </Button>
-        <p className="text-center text-xs text-bone-faint">
-          Demo account pre-filled - any email and password will work.
+        <p className="text-center text-sm text-bone-faint">
+          Demo account is filled in. Any email and password will work.
         </p>
       </form>
     </Card>

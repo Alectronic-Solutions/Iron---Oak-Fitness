@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { sayThanks } from "@/components/ThankYou";
 import { Dialog } from "@/components/ui/Dialog";
 import { formatTime12, STUDIO } from "@/lib/site";
 import { cn, WEEKDAY_LABELS } from "@/lib/utils";
@@ -19,24 +20,23 @@ interface Selection {
 export function AppointmentBooker({ trainer }: { trainer: Trainer }) {
   const [selected, setSelected] = useState<Selection | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const [booked, setBooked] = useState(false);
 
   return (
     <Card className="p-5 sm:p-6">
       <div className="flex items-center gap-3">
         <CalendarDays className="h-5 w-5 text-oak" />
-        <h2 className="font-display text-xl uppercase text-bone">
+        <h2 className="font-display text-xl text-bone">
           Book a 1-on-1
         </h2>
       </div>
       <p className="mt-1 text-sm text-bone-muted">
-        Pick a time with {trainer.name.split(" ")[0]} - sessions run 60 minutes.
+        Pick a time with {trainer.name.split(" ")[0]}. Sessions run 60 minutes.
       </p>
 
       <div className="mt-6 space-y-5">
         {trainer.availability.map((win) => (
           <div key={win.day}>
-            <p className="text-xs uppercase tracking-wider text-bone-faint">
+            <p className="text-sm text-bone-faint">
               {WEEKDAY_LABELS[win.day]}
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -48,10 +48,7 @@ export function AppointmentBooker({ trainer }: { trainer: Trainer }) {
                     key={time}
                     type="button"
                     aria-pressed={isSel}
-                    onClick={() => {
-                      setSelected({ day: win.day, time });
-                      setBooked(false);
-                    }}
+                    onClick={() => setSelected({ day: win.day, time })}
                     className={cn(
                       "min-h-11 min-w-20 cursor-pointer rounded-lg border px-3 text-sm tabular-nums transition-colors",
                       isSel
@@ -82,85 +79,51 @@ export function AppointmentBooker({ trainer }: { trainer: Trainer }) {
       <Dialog
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
-        title={booked ? "Session requested" : "Confirm your session"}
+        title="Confirm your session"
       >
         {selected && (
-          <AnimatePresence mode="wait">
-            {booked ? (
-              <motion.div
-                key="booked"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <div className="flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-200">
-                  <Check className="mt-0.5 h-5 w-5 shrink-0" />
-                  <span>
-                    Your 1-on-1 with {trainer.name} on{" "}
-                    {WEEKDAY_LABELS[selected.day]} at {formatTime12(selected.time)} is requested.
-                    They&apos;ll confirm shortly.
-                  </span>
-                </div>
-                <Button
-                  variant="secondary"
-                  className="mt-4 w-full"
-                  onClick={() => setConfirmOpen(false)}
-                >
-                  Done
-                </Button>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="pending"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <div className="flex items-center gap-4">
-                  <Avatar initials={trainer.initials} size="md" image={trainer.image} />
-                  <div>
-                    <p className="font-display text-lg uppercase text-bone">
-                      {trainer.name}
-                    </p>
-                    <p className="text-xs text-oak-soft">{trainer.role}</p>
-                  </div>
-                </div>
-
-                <dl className="mt-5">
-                  <div className="flex items-center justify-between border-b border-line py-2.5 text-sm">
-                    <dt className="text-bone-faint">When</dt>
-                    <dd className="font-medium text-bone">
-                      {WEEKDAY_LABELS[selected.day]} · {formatTime12(selected.time)}
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between border-b border-line py-2.5 text-sm">
-                    <dt className="text-bone-faint">Duration</dt>
-                    <dd className="font-medium text-bone">60 minutes</dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-4 border-b border-line py-2.5 text-sm">
-                    <dt className="text-bone-faint">Location</dt>
-                    <dd className="inline-flex items-center gap-1.5 text-right font-medium text-bone">
-                      <MapPin className="h-3.5 w-3.5 text-oak" />
-                      {STUDIO.street}
-                    </dd>
-                  </div>
-                </dl>
-
-                <Button
-                  size="lg"
-                  className="mt-6 w-full"
-                  onClick={() => setBooked(true)}
-                >
-                  Confirm session
-                </Button>
-                <p className="mt-3 text-center text-xs text-bone-faint">
-                  Demo only - no booking is actually made.
+          <div>
+            <div className="flex items-center gap-4">
+              <Avatar initials={trainer.initials} coach={trainer.id} size="md" />
+              <div>
+                <p className="font-display text-lg text-bone">
+                  {trainer.name}
                 </p>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                <p className="text-sm text-oak-soft">{trainer.role}</p>
+              </div>
+            </div>
+
+            <dl className="mt-5">
+              <div className="flex items-center justify-between border-b border-line py-2.5 text-sm">
+                <dt className="text-bone-faint">When</dt>
+                <dd className="font-medium text-bone">
+                  {WEEKDAY_LABELS[selected.day]}, {formatTime12(selected.time)}
+                </dd>
+              </div>
+              <div className="flex items-center justify-between border-b border-line py-2.5 text-sm">
+                <dt className="text-bone-faint">Duration</dt>
+                <dd className="font-medium text-bone">60 minutes</dd>
+              </div>
+              <div className="flex items-center justify-between gap-4 border-b border-line py-2.5 text-sm">
+                <dt className="text-bone-faint">Location</dt>
+                <dd className="inline-flex items-center gap-1.5 text-right font-medium text-bone">
+                  <MapPin className="h-3.5 w-3.5 text-oak" />
+                  {STUDIO.street}
+                </dd>
+              </div>
+            </dl>
+
+            <Button
+              size="lg"
+              className="mt-6 w-full"
+              onClick={() => {
+                setConfirmOpen(false);
+                sayThanks();
+              }}
+            >
+              Confirm session
+            </Button>
+          </div>
         )}
       </Dialog>
     </Card>

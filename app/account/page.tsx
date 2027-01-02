@@ -22,7 +22,7 @@ export const metadata = {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <Card className="p-4">
-      <p className="text-xs uppercase tracking-wider text-bone-faint">
+      <p className="text-sm text-bone-faint">
         {label}
       </p>
       <p className="mt-1 font-display text-2xl text-bone">{value}</p>
@@ -32,7 +32,7 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mb-4 font-display text-2xl uppercase text-bone">{children}</h2>
+    <h2 className="mb-4 font-display text-2xl text-bone">{children}</h2>
   );
 }
 
@@ -48,7 +48,6 @@ export default function AccountPage() {
         <div className="flex items-center gap-4">
           <Avatar initials={m.initials} size="lg" />
           <div>
-            <p className="eyebrow">Welcome back</p>
             <h1 className="text-3xl uppercase leading-none text-bone sm:text-4xl">
               {m.name}
             </h1>
@@ -69,8 +68,8 @@ export default function AccountPage() {
         </div>
       </div>
 
-      <p className="mt-5 rounded-lg border border-line bg-charcoal px-4 py-2.5 text-xs text-bone-faint">
-        You&apos;re viewing a sample member account - all data here is fictional.
+      <p className="mt-5 rounded-lg border border-line bg-charcoal px-4 py-2.5 text-sm text-bone-faint">
+        You&apos;re viewing a sample member account. All data here is fictional.
       </p>
 
       {/* Stats */}
@@ -105,7 +104,7 @@ export default function AccountPage() {
                   <li key={p.id} className="flex items-start justify-between gap-3 px-5 py-3.5">
                     <div className="min-w-0">
                       <p className="truncate text-sm text-bone">{p.description}</p>
-                      <p className="mt-0.5 text-xs text-bone-muted">{p.date}</p>
+                      <p className="mt-0.5 text-sm text-bone-muted">{p.date}</p>
                     </div>
                     <div className="flex shrink-0 flex-col items-end gap-1.5">
                       <span className="text-sm font-medium text-bone">{formatPrice(p.amount)}</span>

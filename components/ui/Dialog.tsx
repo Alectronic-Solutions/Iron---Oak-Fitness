@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useId, useRef } from "react";
 import { X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useModal } from "@/components/ui/useModal";
 import { cn } from "@/lib/utils";
 
 interface DialogProps {
@@ -13,8 +14,8 @@ interface DialogProps {
   className?: string;
 }
 
-/** Lightweight accessible modal: closes on backdrop click + Escape, locks
- *  body scroll, and slides up from the bottom on mobile. */
+/** A window over the page. It closes on the backdrop or Escape, keeps the focus
+ *  inside, gives it back after, and slides up from the bottom on phones. */
 export function Dialog({
   open,
   onClose,
@@ -22,46 +23,11 @@ export function Dialog({
   children,
   className,
 }: DialogProps) {
+  const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
-  useEffect(() => {
-    if (!open) return;
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-        return;
-      }
-      if (e.key !== "Tab") return;
-
-      const focusable = panelRef.current?.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
-      );
-      if (!focusable || focusable.length === 0) return;
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    panelRef.current?.focus();
-
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [open, onClose]);
+  useModal(panelRef, open, onClose);
 
   return (
     <AnimatePresence>
@@ -70,11 +36,10 @@ export function Dialog({
           className="fixed inset-0 z-50 flex items-end justify-center sm:items-center"
           role="dialog"
           aria-modal="true"
-          aria-label={title}
+          aria-labelledby={title ? titleId : undefined}
         >
-          <motion.button
-            aria-label="Close dialog"
-            tabIndex={-1}
+          <motion.div
+            aria-hidden="true"
             onClick={onClose}
             className="absolute inset-0 cursor-default bg-ink/80 backdrop-blur-sm"
             initial={{ opacity: 0 }}
@@ -86,7 +51,7 @@ export function Dialog({
             ref={panelRef}
             tabIndex={-1}
             className={cn(
-              "relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-line bg-charcoal p-6 shadow-2xl outline-none sm:rounded-2xl",
+              "relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-line bg-charcoal p-6 shadow-2xl outline-none sm:rounded-md",
               className,
             )}
             initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
@@ -96,14 +61,14 @@ export function Dialog({
           >
             <div className="flex items-start justify-between gap-4">
               {title && (
-                <h2 className="text-2xl uppercase leading-tight text-bone">
+                <h2 id={titleId} data-first-focus tabIndex={-1} className="text-2xl leading-tight text-bone outline-none">
                   {title}
                 </h2>
               )}
               <button
                 onClick={onClose}
                 aria-label="Close"
-                className="-mr-1 -mt-1 grid h-9 w-9 cursor-pointer shrink-0 place-items-center rounded-full text-bone-muted transition-colors hover:bg-charcoal-2 hover:text-bone"
+                className="-mr-1 -mt-1 grid h-11 w-11 cursor-pointer shrink-0 place-items-center rounded-full text-bone-muted transition-colors hover:bg-charcoal-2 hover:text-bone"
               >
                 <X className="h-5 w-5" />
               </button>

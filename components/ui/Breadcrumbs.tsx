@@ -18,7 +18,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema(trail)) }}
       />
-      <ol className="flex flex-wrap items-center gap-1 text-xs text-bone-faint">
+      <ol className="flex flex-wrap items-center gap-1 text-sm text-bone-faint">
         {trail.map((crumb, i) => {
           const last = i === trail.length - 1;
           return (
