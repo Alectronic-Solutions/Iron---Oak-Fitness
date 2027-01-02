@@ -15,7 +15,7 @@ export default function AccessibilityPage() {
       sections={[
         {
           title: "What we aim for",
-          body: ["Anyone should be able to find a class and book it on this website. We build it to the Web Content Accessibility Guidelines (WCAG) 2.1, level AA."],
+          body: ["Anyone should be able to find a class and book it on this website. We build it to the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. We check it with automated tools, by keyboard alone and in high contrast mode. People who use a screen reader every day have not tested it yet."],
         },
         {
           title: "How the site works",

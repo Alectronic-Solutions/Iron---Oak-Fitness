@@ -5,9 +5,10 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, CreditCard, Lock } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
-import { Button, ButtonLink } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { classPacks, perClass, plans } from "@/lib/data/plans";
+import { sayThanks } from "@/components/ThankYou";
 import { useSearchParam } from "@/lib/useSearchParam";
 import { ANNUAL_DISCOUNT, cn, displayPrice, EMAIL_RE, formatPrice, focusOnMount } from "@/lib/utils";
 
@@ -15,7 +16,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const STEPS = ["Choose", "Details", "Payment"];
 
 const fieldClass =
-  "h-12 w-full rounded-lg border border-line bg-ink/40 px-4 text-base text-bone placeholder:text-bone-faint focus:border-oak focus:outline-none";
+  "h-12 w-full rounded-lg border border-field bg-ink/40 px-4 text-base text-bone placeholder:text-bone-faint focus:border-oak focus:outline-none";
 const labelClass = "mb-1.5 block text-sm text-bone-faint";
 
 type Product = { kind: "plan" | "pack"; id: string };
@@ -58,8 +59,14 @@ export function JoinFlow() {
   const [pickedAnnual, setPickedAnnual] = useState<boolean>();
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<Errors>({});
-  const [firstName, setFirstName] = useState("");
-  const [done, setDone] = useState(false);
+  // Once someone has moved, each new step takes the focus so it gets read out.
+  const [moved, setMoved] = useState(false);
+
+  function goTo(next: number) {
+    setMoved(true);
+    setErrors({});
+    setStep(next);
+  }
 
   const fromUrl: Product | undefined = plans.some((p) => p.id === planParam)
     ? { kind: "plan", id: planParam! }
@@ -85,27 +92,7 @@ export function JoinFlow() {
       if (msg) next[key] = msg;
     }
     setErrors(next);
-    return { ok: Object.keys(next).length === 0, data };
-  }
-
-  if (done) {
-    return (
-      <Card className="mx-auto max-w-xl p-6 text-center sm:p-10">
-        <h2 ref={focusOnMount} tabIndex={-1} className="scroll-mt-28 outline-none mt-5 text-3xl uppercase text-bone sm:text-4xl">
-          You&apos;re in, {firstName}.
-        </h2>
-        <p className="mx-auto mt-3 max-w-md text-bone-muted">
-          This is a demo, so no payment was taken. On a working site your{" "}
-          {itemName.toLowerCase()} would be active now, and you could book your first class.
-        </p>
-        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <ButtonLink href="/account">Go to member portal</ButtonLink>
-          <ButtonLink href="/schedule" variant="secondary">
-            Book a class
-          </ButtonLink>
-        </div>
-      </Card>
-    );
+    return { ok: Object.keys(next).length === 0 };
   }
 
   const summary = (
@@ -192,23 +179,22 @@ export function JoinFlow() {
             >
               {step === 0 && (
                 <div>
-                  <h2 className="font-display text-2xl text-bone">Choose your plan</h2>
+                  <h2 ref={moved ? focusOnMount : undefined} tabIndex={-1} className="scroll-mt-40 font-display text-2xl text-bone outline-none">Choose your plan</h2>
 
                   {/* Billing toggle (plans only) */}
                   <div
-                    role="radiogroup"
+                    role="group"
                     aria-label="Billing period"
-                    className="mt-4 inline-flex rounded-md border border-line bg-ink/40 p-1"
+                    className="mt-4 inline-flex rounded-md border border-field bg-ink/40 p-1"
                   >
                     {[false, true].map((isAnnual) => (
                       <button
                         key={String(isAnnual)}
                         type="button"
-                        role="radio"
-                        aria-checked={annual === isAnnual}
+                        aria-pressed={annual === isAnnual}
                         onClick={() => setPickedAnnual(isAnnual)}
                         className={cn(
-                          "min-h-10 cursor-pointer rounded-full px-4 font-display text-sm transition-colors",
+                          "min-h-11 cursor-pointer rounded px-4 font-display text-sm transition-colors",
                           annual === isAnnual ? "bg-bronze text-ink" : "text-bone-muted hover:text-bone",
                         )}
                       >
@@ -295,18 +281,15 @@ export function JoinFlow() {
                   noValidate
                   onSubmit={(e) => {
                     e.preventDefault();
-                    const { ok, data } = validate(e.currentTarget, [
+                    const { ok } = validate(e.currentTarget, [
                       ["name", "Name", () => null],
                       ["email", "Email", (v) => (EMAIL_RE.test(v) ? null : "That email doesn't look right.")],
                       ["password", "Password", (v) => (v.length >= 8 ? null : "Use at least 8 characters.")],
                     ]);
-                    if (ok) {
-                      setFirstName(String(data.get("name")).trim().split(" ")[0]);
-                      setStep(2);
-                    }
+                    if (ok) goTo(2);
                   }}
                 >
-                  <h2 className="font-display text-2xl text-bone">Create your account</h2>
+                  <h2 ref={moved ? focusOnMount : undefined} tabIndex={-1} className="scroll-mt-40 font-display text-2xl text-bone outline-none">Create your account</h2>
                   <p className="mt-1 text-sm text-bone-muted">
                     Already a member?{" "}
                     <Link href="/login" className="text-oak-soft underline hover:text-bone">
@@ -339,10 +322,13 @@ export function JoinFlow() {
                       ["expiry", "Expiry", (v) => (/^\d{2}\s?\/\s?\d{2}$/.test(v) ? null : "Use MM / YY.")],
                       ["cvc", "CVC", (v) => (/^\d{3,4}$/.test(v) ? null : "3 or 4 digits.")],
                     ]);
-                    if (ok) setDone(true);
+                    if (!ok) return;
+                    setStep(0);
+                    setMoved(false);
+                    sayThanks();
                   }}
                 >
-                  <h2 className="flex items-center gap-2 font-display text-2xl text-bone">
+                  <h2 ref={moved ? focusOnMount : undefined} tabIndex={-1} className="flex scroll-mt-40 items-center gap-2 font-display text-2xl text-bone outline-none">
                     <CreditCard className="h-6 w-6 text-oak" />
                     Payment
                   </h2>
@@ -377,7 +363,7 @@ export function JoinFlow() {
 
           <div className="mt-8 flex items-center justify-between gap-3 border-t border-line pt-5">
             {step > 0 ? (
-              <Button variant="ghost" className="-ml-4" onClick={() => setStep((s) => s - 1)}>
+              <Button variant="ghost" className="-ml-4" onClick={() => goTo(step - 1)}>
                 <ArrowLeft className="h-4 w-4" />
                 Back
               </Button>
@@ -385,7 +371,7 @@ export function JoinFlow() {
               <span />
             )}
             {step === 0 && (
-              <Button onClick={() => setStep(1)}>
+              <Button onClick={() => goTo(1)}>
                 Continue <ArrowRight className="h-4 w-4" />
               </Button>
             )}

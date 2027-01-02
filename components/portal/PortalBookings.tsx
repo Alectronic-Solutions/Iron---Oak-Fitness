@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CalendarDays, Dumbbell, X } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
@@ -11,15 +11,33 @@ import type { MemberBooking } from "@/types";
 export function PortalBookings({ initial }: { initial: MemberBooking[] }) {
   const [bookings, setBookings] = useState(initial);
   const [confirmId, setConfirmId] = useState<string | null>(null);
+  const [note, setNote] = useState("");
+  const noteRef = useRef<HTMLParagraphElement>(null);
+
+  function keep(id: string) {
+    setConfirmId(null);
+    requestAnimationFrame(() => document.getElementById(`cancel-${id}`)?.focus());
+  }
 
   function cancel(id: string) {
+    const gone = bookings.find((b) => b.id === id);
     setBookings((prev) => prev.filter((b) => b.id !== id));
     setConfirmId(null);
+    if (gone) setNote(`Cancelled: ${gone.title}, ${gone.date}.`);
+    // The button that was pressed is gone, so the message takes the focus.
+    requestAnimationFrame(() => noteRef.current?.focus());
   }
+
+  const message = (
+    <p ref={noteRef} tabIndex={-1} role="status" className={note ? "mb-4 text-base text-bone" : "sr-only"}>
+      {note}
+    </p>
+  );
 
   if (bookings.length === 0) {
     return (
       <Card className="p-8 text-center">
+        {message}
         <p className="text-bone-muted">No upcoming sessions booked.</p>
         <ButtonLink href="/schedule" className="mt-4">
           Browse the schedule
@@ -29,6 +47,8 @@ export function PortalBookings({ initial }: { initial: MemberBooking[] }) {
   }
 
   return (
+    <>
+    {message}
     <ul className="space-y-3">
       <AnimatePresence initial={false}>
         {bookings.map((b) => (
@@ -59,6 +79,7 @@ export function PortalBookings({ initial }: { initial: MemberBooking[] }) {
                 {confirmId !== b.id && (
                   <button
                     type="button"
+                    id={`cancel-${b.id}`}
                     onClick={() => setConfirmId(b.id)}
                     aria-label={`Cancel ${b.title} on ${b.date}`}
                     className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full text-bone-faint transition-colors hover:bg-charcoal-2 hover:text-red-300"
@@ -69,7 +90,7 @@ export function PortalBookings({ initial }: { initial: MemberBooking[] }) {
               </div>
               {confirmId === b.id && (
                 <div
-                  role="alertdialog"
+                  role="group"
                   aria-label={`Cancel ${b.title}?`}
                   className="mt-4 flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between"
                 >
@@ -77,7 +98,7 @@ export function PortalBookings({ initial }: { initial: MemberBooking[] }) {
                     {b.status === "waitlist" ? "Leave the waitlist?" : "Cancel this booking? Free up to 8h before."}
                   </p>
                   <div className="flex gap-2">
-                    <Button variant="secondary" size="sm" onClick={() => setConfirmId(null)} autoFocus>
+                    <Button variant="secondary" size="sm" onClick={() => keep(b.id)} autoFocus>
                       Keep it
                     </Button>
                     <Button
@@ -95,5 +116,6 @@ export function PortalBookings({ initial }: { initial: MemberBooking[] }) {
         ))}
       </AnimatePresence>
     </ul>
+    </>
   );
 }

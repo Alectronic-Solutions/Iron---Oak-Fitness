@@ -1,21 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { sayThanks } from "@/components/ThankYou";
 import { EMAIL_RE } from "@/lib/utils";
 
-/** Footer newsletter signup. Simulated - nothing is sent. */
+/** Footer newsletter signup. Sample site: it ends in the thank-you window and nothing is sent. */
 export function NewsletterForm() {
-  const [status, setStatus] = useState<"idle" | "error" | "done">("idle");
-
-  if (status === "done") {
-    return (
-      <p role="status" className="flex items-center gap-2 text-sm text-emerald-300">
-        <Check className="h-4 w-4" />
-        Demo only, so nothing was sent.
-      </p>
-    );
-  }
+  const [status, setStatus] = useState<"idle" | "error">("idle");
 
   return (
     <form
@@ -23,7 +15,9 @@ export function NewsletterForm() {
       onSubmit={(e) => {
         e.preventDefault();
         const email = String(new FormData(e.currentTarget).get("email") ?? "").trim();
-        setStatus(EMAIL_RE.test(email) ? "done" : "error");
+        const ok = EMAIL_RE.test(email);
+        setStatus(ok ? "idle" : "error");
+        if (ok) sayThanks(e.currentTarget);
       }}
     >
       <label htmlFor="newsletter-email" className="sr-only">
@@ -39,7 +33,7 @@ export function NewsletterForm() {
           placeholder="you@email.com"
           aria-invalid={status === "error"}
           aria-describedby={status === "error" ? "newsletter-error" : undefined}
-          className="h-12 min-w-0 flex-1 rounded-md border border-line bg-ink/40 px-5 text-base text-bone placeholder:text-bone-faint focus:border-oak"
+          className="h-12 min-w-0 flex-1 rounded-md border border-field bg-ink/40 px-5 text-base text-bone placeholder:text-bone-faint focus:border-oak"
         />
         <button
           type="submit"

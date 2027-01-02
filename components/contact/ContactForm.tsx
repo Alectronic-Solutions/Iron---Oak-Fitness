@@ -4,11 +4,12 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { cn, EMAIL_RE, focusOnMount } from "@/lib/utils";
+import { sayThanks } from "@/components/ThankYou";
+import { cn, EMAIL_RE } from "@/lib/utils";
 
 // text-base on mobile: iOS Safari zooms the page when focusing inputs < 16px.
 const fieldClass =
-  "w-full rounded-lg border border-line bg-ink/40 px-4 py-3 text-base text-bone placeholder:text-bone-faint focus:border-oak focus:outline-none";
+  "w-full rounded-lg border border-field bg-ink/40 px-4 py-3 text-base text-bone placeholder:text-bone-faint focus:border-oak focus:outline-none";
 const labelClass =
   "mb-1.5 block text-sm text-bone-faint";
 const errorFieldClass = "border-red-500/60 focus:border-red-500/60";
@@ -38,7 +39,6 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -55,50 +55,12 @@ export function ContactForm() {
     if (!message) nextErrors.message = "Let us know what you're after.";
 
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) setSent(true);
+    if (Object.keys(nextErrors).length === 0) sayThanks(e.currentTarget);
   }
 
   return (
     <Card className="p-6 sm:p-8">
-      <AnimatePresence mode="wait">
-        {sent ? (
-          <motion.div
-            key="sent"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: EASE }}
-            className="text-center"
-          >
-            <h2 ref={focusOnMount} tabIndex={-1} className="scroll-mt-28 outline-none mt-4 font-display text-2xl text-bone">
-              Nothing was sent, this is a demo
-            </h2>
-            <p className="mt-2 text-sm text-bone-muted">
-              On a working site your message would be at the front desk now,
-              with a reply inside one business day.
-            </p>
-            <Button
-              variant="secondary"
-              className="mt-6"
-              onClick={() => {
-                setSent(false);
-                setErrors({});
-              }}
-            >
-              Back to the form
-            </Button>
-          </motion.div>
-        ) : (
-          <motion.form
-            key="form"
-            onSubmit={handleSubmit}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.3, ease: EASE }}
-            className="space-y-4"
-            noValidate
-          >
+      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <h2 className="font-display text-2xl text-bone">Send a message</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -167,12 +129,7 @@ export function ContactForm() {
             <Button type="submit" size="lg" className="w-full">
               Send message
             </Button>
-            <p className="text-center text-sm text-bone-faint">
-              Demo only: this form doesn&apos;t actually send anything.
-            </p>
-          </motion.form>
-        )}
-      </AnimatePresence>
+      </form>
     </Card>
   );
 }

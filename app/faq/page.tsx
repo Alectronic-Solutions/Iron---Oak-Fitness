@@ -60,7 +60,7 @@ export default function FaqPage() {
 
           <Card className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div>
-              <p className="font-display text-xl text-bone">Still got questions?</p>
+              <h2 className="font-display text-xl text-bone">Still got questions?</h2>
               <p className="mt-1 text-sm text-bone-muted">
                 The front desk is staffed whenever we&apos;re open.
               </p>

@@ -23,7 +23,7 @@ export function TrainingBooker() {
         </p>
         {/* Horizontal scroller on phones, vertical list from md up. */}
         <div
-          role="radiogroup"
+          role="group"
           aria-labelledby="coach-picker-label"
           className="scrollbar-none -mx-5 mt-3 flex snap-x gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-col md:overflow-visible md:px-0"
         >
@@ -33,8 +33,7 @@ export function TrainingBooker() {
               <button
                 key={t.id}
                 type="button"
-                role="radio"
-                aria-checked={active}
+                aria-pressed={active}
                 onClick={() => setId(t.id)}
                 className={cn(
                   "relative w-44 shrink-0 snap-start cursor-pointer rounded-md border p-3 text-left md:w-full",

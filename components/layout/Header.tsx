@@ -16,6 +16,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { ButtonLink } from "@/components/ui/Button";
 import { Wordmark } from "@/components/layout/Wordmark";
+import { useInertBehind } from "@/components/layout/useInertBehind";
 import { NAV, STUDIO, STUDIO_ADDRESS, type NavGroup } from "@/lib/site";
 import { openStatus, useNow } from "@/lib/useNow";
 import { cn } from "@/lib/utils";
@@ -67,7 +68,7 @@ function OpenStatus({ className }: { className?: string }) {
 /* ------------------------------------------------------------------ */
 function TopBar() {
   return (
-    <div className="hidden border-b border-line bg-charcoal text-sm text-bone-muted md:block">
+    <div role="region" aria-label="Hours and contact" className="hidden border-b border-line bg-charcoal text-sm text-bone-muted md:block">
       <div className="shell flex h-9 items-center justify-between gap-6">
         <div className="flex items-center gap-6">
           <OpenStatus />
@@ -411,6 +412,8 @@ export function Header() {
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [openMenu]);
 
+  useInertBehind(mobileOpen, () => [toggleRef.current?.closest("header")]);
+
   // Mobile drawer: scroll lock, focus trap, Escape, and auto-close on resize.
   useEffect(() => {
     if (!mobileOpen) return;
@@ -534,9 +537,6 @@ export function Header() {
             <motion.div
               ref={drawerRef}
               id="mobile-menu"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Site menu"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}

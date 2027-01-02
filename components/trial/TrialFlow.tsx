@@ -8,11 +8,12 @@ import {
   ArrowRight,
   Check,
 } from "lucide-react";
-import { Button, ButtonLink } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { getClass } from "@/lib/data/classes";
 import { getSlotsByDay, spotsLeft } from "@/lib/data/schedule";
-import { formatTime12, STUDIO_ADDRESS } from "@/lib/site";
+import { formatTime12 } from "@/lib/site";
+import { sayThanks } from "@/components/ThankYou";
 import { useSearchParam } from "@/lib/useSearchParam";
 import { cn, EMAIL_RE, WEEKDAY_LABELS, WEEKDAYS, focusOnMount } from "@/lib/utils";
 import type { ClassCategory, ScheduleSlot } from "@/types";
@@ -35,7 +36,7 @@ const GOALS: {
 const STEPS = ["Goal", "Class", "Details"];
 
 const fieldClass =
-  "h-12 w-full rounded-lg border border-line bg-ink/40 px-4 text-base text-bone placeholder:text-bone-faint focus:border-oak focus:outline-none";
+  "h-12 w-full rounded-lg border border-field bg-ink/40 px-4 text-base text-bone placeholder:text-bone-faint focus:border-oak focus:outline-none";
 
 type Errors = Partial<Record<"name" | "email", string>>;
 
@@ -56,8 +57,8 @@ export function TrialFlow() {
   const [pickedGoal, setPickedGoal] = useState<string>();
   const [slotId, setSlotId] = useState<string | null>(null);
   const [errors, setErrors] = useState<Errors>({});
-  const [name, setName] = useState("");
-  const [done, setDone] = useState(false);
+  // Once someone has moved, each new step takes the focus so it gets read out.
+  const [moved, setMoved] = useState(false);
 
   const goalId = pickedGoal ?? (GOALS.some((g) => g.id === goalParam) ? goalParam! : undefined);
   const goal = GOALS.find((g) => g.id === goalId);
@@ -68,9 +69,11 @@ export function TrialFlow() {
 
   function next() {
     // Consults skip the class picker.
+    setMoved(true);
     setStep((s) => (s === 0 && isConsult ? 2 : s + 1));
   }
   function back() {
+    setMoved(true);
     setStep((s) => (s === 2 && isConsult ? 0 : s - 1));
   }
 
@@ -85,43 +88,12 @@ export function TrialFlow() {
     else if (!EMAIL_RE.test(email)) nextErrors.email = "That email doesn't look right.";
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) {
-      setName(n.split(" ")[0]);
-      setDone(true);
+      setStep(0);
+      setPickedGoal(undefined);
+      setSlotId(null);
+      setMoved(false);
+      sayThanks();
     }
-  }
-
-  if (done) {
-    return (
-      <Card className="p-6 text-center sm:p-10">
-        <h2 ref={focusOnMount} tabIndex={-1} className="scroll-mt-28 outline-none mt-5 text-3xl uppercase text-bone sm:text-4xl">
-          You&apos;re in, {name}.
-        </h2>
-        <p className="mt-3 text-bone">This is a demo, so no booking was made.</p>
-        <p className="mx-auto mt-3 max-w-md text-bone-muted">
-          {isConsult
-            ? "A coach will call you within one business day to set up your free consult."
-            : slot && slotClass
-              ? `${slotClass.title}, ${WEEKDAY_LABELS[slot.day]} at ${formatTime12(slot.start)}. Arrive 10 minutes early for a quick tour.`
-              : "We'll email you a link to pick your class. Arrive 10 minutes early for a quick tour."}
-        </p>
-        <ul className="mx-auto mt-6 max-w-sm space-y-2 text-left text-sm text-bone-muted">
-          {[`${STUDIO_ADDRESS}, free parking after 6pm`, "Bring water and flat shoes, we've got towels"].map(
-            (t) => (
-              <li key={t} className="flex gap-3">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-oak" />
-                {t}
-              </li>
-            ),
-          )}
-        </ul>
-        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <ButtonLink href="/classes" variant="secondary">
-            Explore classes
-          </ButtonLink>
-          <ButtonLink href="/membership">See membership</ButtonLink>
-        </div>
-      </Card>
-    );
   }
 
   return (
@@ -135,7 +107,7 @@ export function TrialFlow() {
               key={label}
               aria-current={i === step ? "step" : undefined}
               className={cn(
-                "relative px-2 py-3 text-center text-sm text-sm",
+                "relative px-2 py-3 text-center text-sm",
                 i === step ? "text-bone" : i < step ? "text-oak-soft" : "text-bone-faint",
                 skipped && "line-through opacity-50",
               )}
@@ -163,7 +135,7 @@ export function TrialFlow() {
           >
             {step === 0 && (
               <fieldset>
-                <legend className="font-display text-2xl text-bone">
+                <legend ref={moved ? focusOnMount : undefined} tabIndex={-1} className="scroll-mt-40 font-display text-2xl text-bone outline-none">
                   What brings you in?
                 </legend>
                 <p className="mt-1 text-sm text-bone-muted">
@@ -207,7 +179,7 @@ export function TrialFlow() {
 
             {step === 1 && goal && (
               <fieldset>
-                <legend className="font-display text-2xl text-bone">
+                <legend ref={moved ? focusOnMount : undefined} tabIndex={-1} className="scroll-mt-40 font-display text-2xl text-bone outline-none">
                   Pick your free class
                 </legend>
                 <p className="mt-1 text-sm text-bone-muted">
@@ -259,7 +231,7 @@ export function TrialFlow() {
 
             {step === 2 && (
               <form id="trial-form" onSubmit={submit} noValidate>
-                <h2 className="font-display text-2xl text-bone">Almost there</h2>
+                <h2 ref={moved ? focusOnMount : undefined} tabIndex={-1} className="scroll-mt-40 font-display text-2xl text-bone outline-none">Almost there</h2>
                 <p className="mt-1 text-sm text-bone-muted">
                   {isConsult
                     ? "Tell us how to reach you and a coach will be in touch."

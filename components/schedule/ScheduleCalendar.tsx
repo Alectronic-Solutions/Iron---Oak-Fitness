@@ -6,6 +6,7 @@ import { ArrowUpRight, Check, Clock, Users, X } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { sayThanks } from "@/components/ThankYou";
 import { Dialog } from "@/components/ui/Dialog";
 import { getClass } from "@/lib/data/classes";
 import { getTrainer } from "@/lib/data/trainers";
@@ -68,12 +69,12 @@ function ClassRow({
         className={cn(
           "relative flex items-stretch overflow-hidden rounded-md border border-line bg-charcoal transition-colors duration-150",
           !isPast && "group-hover:border-oak/40 group-hover:bg-charcoal-2",
-          isPast && "opacity-45",
+          isPast && "bg-transparent",
         )}
       >
         {/* Time */}
         <div className="flex w-18 shrink-0 flex-col items-center justify-center gap-1 border-r border-line px-2 py-4 sm:w-24">
-          <span className="font-display text-lg leading-none text-bone sm:text-xl">
+          <span className={cn("font-display text-lg leading-none sm:text-xl", isPast ? "text-bone-faint" : "text-bone")}>
             {formatTime12(slot.start)}
           </span>
           <span className="text-sm text-bone-faint">{cls?.durationMin} min</span>
@@ -82,10 +83,10 @@ function ClassRow({
         {/* Main */}
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 px-4 py-3.5">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="font-display text-base text-bone sm:text-lg">
+            <span className={cn("font-display text-base sm:text-lg", isPast ? "text-bone-faint" : "text-bone")}>
               {cls?.title ?? slot.classSlug}
             </span>
-            {style && (
+            {style && !isPast && (
               <Badge tone={style.tone} className="hidden min-[400px]:inline-flex">
                 {cls?.category}
               </Badge>
@@ -96,10 +97,8 @@ function ClassRow({
               <Avatar
                 initials={coach.initials}
                 coach={coach.id}
-               
-               
                 size="sm"
-                className="h-5 w-5 shrink-0 text-sm"
+                className={cn("h-5 w-5 shrink-0 text-sm", isPast && "opacity-50 grayscale")}
               />
             )}
             <span className="truncate">
@@ -196,6 +195,8 @@ export function ScheduleCalendar() {
 
   function book(id: string) {
     setBookedIds((prev) => new Set(prev).add(id));
+    setActiveId(null);
+    sayThanks();
   }
 
   // Keep the selected day visible in the swipeable strip on phones.
@@ -203,7 +204,7 @@ export function ScheduleCalendar() {
   const firstStripDay = strip[0].day;
   useEffect(() => {
     const el = stripRef.current;
-    const tab = el?.querySelector<HTMLElement>('[aria-selected="true"]');
+    const tab = el?.querySelector<HTMLElement>('[aria-pressed="true"]');
     if (!el || !tab || el.scrollWidth <= el.clientWidth) return;
     el.scrollTo({ left: Math.max(0, tab.offsetLeft - 20), behavior: "smooth" });
   }, [day, firstStripDay]);
@@ -213,7 +214,7 @@ export function ScheduleCalendar() {
       {/* ── Day strip ── */}
       <div
         ref={stripRef}
-        role="tablist"
+        role="group"
         aria-label="Choose a day"
         className="scrollbar-none relative -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:grid md:grid-cols-7 md:overflow-visible md:px-0"
       >
@@ -225,9 +226,7 @@ export function ScheduleCalendar() {
             <button
               key={d}
               type="button"
-              role="tab"
-              aria-selected={active}
-              aria-label={`${isToday ? "Today" : d} ${date ? date.getDate() : d.slice(0, 1)} ${count} ${count === 1 ? "class" : "classes"}, ${WEEKDAY_LABELS[d]}`}
+              aria-pressed={active}
               onClick={() => {
                 setPickedDay(d);
                 setActiveId(null);
@@ -241,13 +240,14 @@ export function ScheduleCalendar() {
             >
               <span className="font-display text-sm ">
                 {isToday ? "Today" : d}
-              </span>
+              </span>{" "}
               <span className="font-display text-xl leading-tight">
                 {date ? date.getDate() : d.slice(0, 1)}
-              </span>
+              </span>{" "}
               <span className={cn("text-sm", active ? "text-ink" : "text-bone-faint")}>
                 {count} {count === 1 ? "class" : "classes"}
               </span>
+              <span className="sr-only">, {WEEKDAY_LABELS[d]}</span>
             </button>
           );
         })}
@@ -404,14 +404,13 @@ export function ScheduleCalendar() {
 
             {activeBooked ? (
               <div
-                role="status"
                 className="mt-5 flex items-start gap-3 rounded-md border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-200"
               >
                 <Check className="mt-0.5 h-5 w-5 shrink-0" />
                 <span>
                   {activeWasFull
-                    ? "You're on the waitlist. A real one would text you when a spot opens."
-                    : "That spot is yours. A real booking would text you a confirmation now."}
+                    ? "You are on the waitlist for this class."
+                    : "You have a spot in this class."}
                 </span>
               </div>
             ) : (

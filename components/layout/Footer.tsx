@@ -142,7 +142,7 @@ export function Footer() {
 
       <div className="border-t border-line">
         {/* Extra bottom padding on mobile clears the fixed action bar. */}
-        <div className="shell flex flex-col gap-4 pb-28 pt-5 text-sm text-bone-faint md:pb-20 lg:flex-row lg:items-center lg:justify-between min-[1600px]:pb-5">
+        <div className="shell flex flex-col gap-4 pb-5 pt-5 text-sm text-bone-faint lg:flex-row lg:items-center lg:justify-between">
           <p>Iron &amp; Oak Fitness, Port Halden</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {legal.map((l) => (
@@ -150,6 +150,9 @@ export function Footer() {
                 {l.label}
               </Link>
             ))}
+            <button type="button" data-ask className="transition-colors hover:text-bone-muted">
+              Ask a question
+            </button>
           </div>
           <div className="flex items-center justify-between gap-6 sm:justify-start">
             <span>
@@ -166,7 +169,7 @@ export function Footer() {
             <BackToTop />
           </div>
         </div>
-        <p className="shell -mt-24 pb-28 text-sm leading-relaxed text-bone-faint md:-mt-14 md:pb-20 min-[1600px]:mt-0 min-[1600px]:pb-5">
+        <p className="shell pb-8 text-sm leading-relaxed text-bone-faint">
           Photos from Pexels:{" "}
           {PHOTOS.map(([name, user], i) => (
             <span key={user}>

@@ -56,7 +56,7 @@ export function PricingGrid({ plans, comparison }: { plans: MembershipPlan[]; co
         <caption className="sr-only">Memberships, prices and what each one includes</caption>
         <thead>
           <tr className="border-b-2 border-oak align-bottom">
-            <td className="w-[26%] pb-8 pr-6 text-lg leading-relaxed text-bone-muted">No joining fee. Cancel or switch any time.</td>
+            <th scope="col" className="w-[26%] pb-8 pr-6 text-lg font-normal leading-relaxed text-bone-muted"><span className="sr-only">What is included. </span>No joining fee. Cancel or switch any time.</th>
             {plans.map((plan) => (
               <th key={plan.id} scope="col" className={cn("px-6 pb-8 pt-8 font-normal", plan.highlighted && "bg-charcoal-2")}>
                 <span className="block font-display text-2xl uppercase text-bone lg:text-3xl">{plan.name}</span>

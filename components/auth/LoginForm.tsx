@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/Card";
 import { cn, EMAIL_RE } from "@/lib/utils";
 
 const fieldClass =
-  "h-12 w-full rounded-lg border border-line bg-ink/40 px-4 text-base text-bone placeholder:text-bone-faint focus:border-oak focus:outline-none";
+  "h-12 w-full rounded-lg border border-field bg-ink/40 px-4 text-base text-bone placeholder:text-bone-faint focus:border-oak focus:outline-none";
 
 /** Simulated sign-in: validates locally, then opens the demo portal. */
 export function LoginForm() {

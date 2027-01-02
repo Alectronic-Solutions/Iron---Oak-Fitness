@@ -12,6 +12,7 @@ import { DemoChat } from "@/components/DemoChat";
 import { BASE_PATH } from "@/lib/site";
 import DemoNotice from "./DemoNotice";
 import SampleBar, { SAMPLE_BAR_JS } from '@/components/layout/SampleBar';
+import ThankYou from '@/components/ThankYou';
 
 export const viewport: Viewport = {
   themeColor: "#0e0f11",
@@ -74,7 +75,8 @@ export default function RootLayout({
             <Footer />
             <DemoNotice />
           </div>
-          <DemoChat
+          <ThankYou />
+        <DemoChat
             site="iron-oak"
             name="Iron & Oak"
             note="AI assistant for a fictional gym. It can make mistakes, and it can't book you into a class."
@@ -92,7 +94,6 @@ export default function RootLayout({
               "--chat-radius": "6px",
               "--chat-font": "var(--font-sans)",
               "--chat-head-font": "var(--font-display)",
-              "--chat-lift": "4.7rem",
             }}
           />
           <MobileCtaBar />
